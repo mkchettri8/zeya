@@ -474,6 +474,8 @@
               <th class="num">+48h</th>
               <th class="num">+72h</th>
               <th class="num">72h Peak</th>
+              <th class="num" id="cycleRmseHead">RMSE</th>
+              <th class="num">Bias</th>
               <th class="num">Status</th>
             </tr>
           </thead>
@@ -488,6 +490,7 @@
         <span class="section-note" id="verifyNote"></span>
       </div>
       <div id="verificationBlock"></div>
+      <div id="interimBlock" style="margin-top:26px;"></div>
     </section>
 
     <footer>
@@ -815,13 +818,20 @@
           }
 
           const leadStr = offsetH > 0 ? `+${offsetH}h` : (offsetH === 0 ? "t0" : `${offsetH}h`);
+          const actualAtHour = obsAll[idx];
           tooltip.innerHTML =
             `<div class="tooltip-time">${fmtShortUtc(ts)} · ${leadStr}</div>` +
-            rows.map((r) =>
-              `<div class="tooltip-row">` +
-              `<span class="tooltip-name"><span class="tooltip-dot" style="background:${r.color}"></span>${r.name}</span>` +
-              `<span class="tooltip-val">${fmtNum(r.val, 1)} km/s</span></div>`
-            ).join("");
+            rows.map((r) => {
+              let errTag = "";
+              if (r.name !== "Observed" && actualAtHour !== null && actualAtHour !== undefined) {
+                errTag = ` <span style="color:#848c96;font-weight:400">(${fmtSigned(r.val - actualAtHour, 1)})</span>`;
+              }
+              return (
+                `<div class="tooltip-row">` +
+                `<span class="tooltip-name"><span class="tooltip-dot" style="background:${r.color}"></span>${r.name}</span>` +
+                `<span class="tooltip-val">${fmtNum(r.val, 1)} km/s${errTag}</span></div>`
+              );
+            }).join("");
           tooltip.style.display = "block";
 
           const frameRect = document.getElementById("chartFrame").getBoundingClientRect();
@@ -844,8 +854,17 @@
       }
 
       function renderForecastTable(cycle) {
+        const interim = cycle.interim || { n_hours: 0, by_variant: {} };
+        const nObsH = interim.n_hours || 0;
         document.getElementById("cycleMetaNote").textContent =
-          `Cycle ${fmtShortUtc(parseUtc(cycle.t0_iso))} · Sealed ${fmtShortUtc(parseUtc(cycle.issued_utc))}`;
+          `Cycle ${fmtShortUtc(parseUtc(cycle.t0_iso))} · Sealed ${fmtShortUtc(parseUtc(cycle.issued_utc))}` +
+          (nObsH > 0 ? ` · ${nObsH} observed h` : "");
+        document.getElementById("cycleRmseHead").textContent = nObsH > 0 ? `RMSE (${nObsH}h)` : "RMSE";
+
+        const rmses = state.data.variants
+          .map((v) => (interim.by_variant && interim.by_variant[v.id] ? interim.by_variant[v.id].rmse : null))
+          .filter((x) => x !== null && x !== undefined);
+        const bestRmse = rmses.length ? Math.min(...rmses) : null;
 
         const tbody = document.getElementById("forecastTableBody");
         tbody.innerHTML = "";
@@ -856,6 +875,12 @@
           const peakH = arr ? arr.indexOf(peak) + 1 : null;
           const stClass = st === "nominal" ? "" : (st === "fallback" ? " is-fallback" : " is-missing");
           const stLabel = st === "nominal" ? "Nominal" : (st === "fallback" ? "Fallback" : "Unavailable");
+          const iv = interim.by_variant ? interim.by_variant[vMeta.id] : null;
+          const rmseTxt = iv && iv.rmse !== null
+            ? (iv.rmse === bestRmse ? `<strong>${fmtNum(iv.rmse, 1)}</strong>` : fmtNum(iv.rmse, 1))
+            : "—";
+          const biasTxt = iv && iv.bias !== null ? fmtSigned(iv.bias, 1) : "—";
+
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>
@@ -872,10 +897,73 @@
             <td class="num mono">${arr ? fmtNum(arr[47], 1) : "—"}</td>
             <td class="num mono">${arr ? fmtNum(arr[71], 1) : "—"}</td>
             <td class="num mono">${peak !== null ? `${fmtNum(peak, 1)} <span style="color:#848c96;font-size:11.5px">(+${peakH}h)</span>` : "—"}</td>
+            <td class="num mono">${rmseTxt}</td>
+            <td class="num mono">${biasTxt}</td>
             <td class="num"><span class="status-tag${stClass}">${stLabel}</span></td>
           `;
           tbody.appendChild(tr);
         });
+      }
+
+      function renderInterimLive() {
+        const il = state.data.interim_live;
+        const container = document.getElementById("interimBlock");
+        if (!il || !il.n_cells) {
+          container.innerHTML = "";
+          return;
+        }
+        const rmses = state.data.variants
+          .map((v) => (il.by_variant && il.by_variant[v.id] ? il.by_variant[v.id].rmse : null))
+          .filter((x) => x !== null && x !== undefined);
+        const bestRmse = rmses.length ? Math.min(...rmses) : null;
+
+        const rowsHtml = state.data.variants
+          .filter((v) => il.by_variant && il.by_variant[v.id])
+          .map((v) => {
+            const s = il.by_variant[v.id];
+            const rmseStr = s.rmse === bestRmse ? `<strong>${fmtNum(s.rmse, 2)}</strong>` : fmtNum(s.rmse, 2);
+            return `
+              <tr>
+                <td>
+                  <div class="variant-cell">
+                    <span class="variant-dot" style="background:${v.color}"></span>
+                    <span class="variant-name">${v.name}</span>
+                  </div>
+                </td>
+                <td class="num mono">${s.n_cells}</td>
+                <td class="num mono">${rmseStr}</td>
+                <td class="num mono">${fmtNum(s.rmse_1_24h, 2)}</td>
+                <td class="num mono">${fmtNum(s.rmse_25_48h, 2)}</td>
+                <td class="num mono">${fmtNum(s.rmse_49_72h, 2)}</td>
+                <td class="num mono">${fmtNum(s.mae, 2)}</td>
+                <td class="num mono">${fmtSigned(s.bias, 2)}</td>
+              </tr>`;
+          }).join("");
+
+        const bc = il.band_cells || { h1_24: 0, h25_48: 0, h49_72: 0 };
+        container.innerHTML = `
+          <div class="section-head" style="margin-bottom:10px;">
+            <h3 style="margin:0;font-family:var(--serif);font-weight:500;font-size:17px;">Interim Arrived-Hours RMSE</h3>
+            <span class="section-note">Partial horizon · ${il.n_cells} matched cells across ${il.n_distinct_hours} official ACE hours (${il.n_cycles_with_obs} cycles) · not official 72h score</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variant</th>
+                  <th class="num">Cells</th>
+                  <th class="num">Overall RMSE</th>
+                  <th class="num">1–24h${bc.h1_24 ? ` (${bc.h1_24})` : ""}</th>
+                  <th class="num">25–48h${bc.h25_48 ? ` (${bc.h25_48})` : ""}</th>
+                  <th class="num">49–72h${bc.h49_72 ? ` (${bc.h49_72})` : ""}</th>
+                  <th class="num">MAE</th>
+                  <th class="num">Bias</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+        `;
       }
 
       function renderVerification() {
@@ -964,6 +1052,7 @@
         renderChart(cycle);
         renderForecastTable(cycle);
         renderVerification();
+        renderInterimLive();
         document.getElementById("updatedFoot").textContent =
           `Updated ${fmtShortUtc(parseUtc(state.data.site.updated_utc))}`;
       }
