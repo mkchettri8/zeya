@@ -1,0 +1,10 @@
+Copyright (c) 2026 Mani K Chettri. All rights reserved.
+
+All source files, visual designs, documentation, and generated forecast products
+in this repository are proprietary works of Mani K Chettri. No license—express
+or implied—is granted to copy, modify, redistribute, sublicense, or use these
+materials commercially without prior written permission from the copyright holder.
+
+Upstream space-weather observations remain the property of their respective
+agencies (NOAA/SWPC ACE, NASA/SDO & AIA science team, and SIDC/ROB).
+For research and informational use only.
