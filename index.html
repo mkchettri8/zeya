@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zeya — 72-Hour Solar Wind Forecast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #faf9f5;
+      --surface: #ffffff;
+      --ink: #191c20;
+      --ink-secondary: #5a626d;
+      --ink-muted: #848c96;
+      --rule: #e5e2da;
+      --rule-soft: #f0eee8;
+      --accent: #1d4e89;
+      --ok: #256f46;
+      --warn: #9a5b13;
+      --serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 36px;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: var(--ink-secondary);
+      font-size: 14px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .cycle-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .cycle-picker select {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 6px 28px 6px 10px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235a626d' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    .cycle-picker select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .cadence-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-family: var(--mono);
+    }
+
+    /* Key Figures Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--rule);
+      padding: 20px 0;
+      gap: 20px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-family: var(--serif);
+      font-size: 27px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.15;
+    }
+
+    .metric-unit {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--ink-secondary);
+      margin-left: 3px;
+    }
+
+    .metric-sub {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    section {
+      margin-top: 34px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 21px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-note {
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      padding: 3px 2px;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .legend-item.is-off {
+      opacity: 0.35;
+    }
+
+    .legend-swatch {
+      width: 18px;
+      height: 0;
+      border-top: 2.5px solid currentColor;
+      display: inline-block;
+    }
+
+    .legend-swatch.is-dashed {
+      border-top-style: dashed;
+      border-top-width: 2px;
+    }
+
+    /* Chart Container */
+    .chart-frame {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 16px 14px 10px;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.97);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      box-shadow: 0 6px 20px rgba(25, 28, 32, 0.08);
+      min-width: 190px;
+      display: none;
+      z-index: 10;
+    }
+
+    .tooltip-time {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--rule-soft);
+    }
+
+    .tooltip-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 2px 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tooltip-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+    }
+
+    .tooltip-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .tooltip-val {
+      font-family: var(--mono);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    thead th {
+      text-align: left;
+      font-weight: 500;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-muted);
+      padding: 10px 10px 10px 0;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    thead th.num, tbody td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      padding-left: 10px;
+      padding-right: 0;
+    }
+
+    tbody td {
+      padding: 13px 10px 13px 0;
+      border-bottom: 1px solid var(--rule);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom-color: var(--rule);
+    }
+
+    .variant-cell {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .variant-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .variant-name {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .variant-desc {
+      display: block;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      margin-top: 1px;
+    }
+
+    .mono {
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .status-tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ok);
+    }
+
+    .status-tag.is-fallback { color: var(--warn); }
+    .status-tag.is-missing { color: var(--ink-muted); }
+
+    .quiet-note {
+      padding: 16px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      color: var(--ink-secondary);
+      font-size: 14px;
+      max-width: 74ch;
+    }
+
+    .comparison-line {
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .error-banner {
+      padding: 18px;
+      border: 1px solid var(--rule);
+      background: var(--surface);
+      border-radius: 6px;
+      color: var(--ink-secondary);
+    }
+
+    @media (max-width: 760px) {
+      .page { padding: 24px 16px 48px; }
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .brand h1 { font-size: 30px; }
+      .metric-value { font-size: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand">
+        <h1>Zeya</h1>
+        <p>72-Hour Solar Wind Speed Forecast</p>
+      </div>
+      <div class="header-controls">
+        <label class="cycle-picker">
+          <span>Forecast cycle</span>
+          <select id="cycleSelect" aria-label="Select forecast cycle"></select>
+        </label>
+        <span class="cadence-note" id="cadenceNote">6-hourly UTC</span>
+      </div>
+    </header>
+
+    <div class="summary-strip" id="summaryStrip">
+      <div>
+        <div class="metric-label">Latest Observed (L1)</div>
+        <div class="metric-value" id="mObs">—</div>
+        <div class="metric-sub" id="mObsSub">Awaiting telemetry</div>
+      </div>
+      <div>
+        <div class="metric-label">72h Peak (Zeya-C)</div>
+        <div class="metric-value" id="mPeak">—</div>
+        <div class="metric-sub" id="mPeakSub">—</div>
+      </div>
+      <div>
+        <div class="metric-label">Zeya-C · 24h / 48h / 72h</div>
+        <div class="metric-value" id="mHorizons" style="font-size:21px; padding-top:4px;">—</div>
+        <div class="metric-sub" id="mHorizonsSub">km/s at lead</div>
+      </div>
+      <div>
+        <div class="metric-label">Prospective Series</div>
+        <div class="metric-value" id="mProgress">—</div>
+        <div class="metric-sub" id="mProgressSub">—</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <h2>Solar Wind Speed Outlook</h2>
+        <span class="section-note" id="chartCaption">Observed L1 history (-36h) and sealed 72-hour forecast</span>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="chart-frame" id="chartFrame">
+        <svg id="chartSvg" class="chart-svg" viewBox="0 0 960 390" role="img" aria-label="Solar wind speed forecast chart"></svg>
+        <div class="tooltip" id="tooltip"></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Variant Comparison</h2>
+        <span class="section-note" id="cycleMetaNote"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Variant</th>
+              <th class="num">+1h</th>
+              <th class="num">+24h</th>
+              <th class="num">+48h</th>
+              <th class="num">+72h</th>
+              <th class="num">72h Peak</th>
+              <th class="num">Status</th>
+            </tr>
+          </thead>
+          <tbody id="forecastTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Prospective Verification</h2>
+        <span class="section-note" id="verifyNote"></span>
+      </div>
+      <div id="verificationBlock"></div>
+    </section>
+
+    <footer>
+      <span>Data: NOAA/SWPC ACE SWEPAM &amp; MAG (L1), NASA SDO/AIA EUV. Forecasts are sealed prior to validity.</span>
+      <span id="updatedFoot"></span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const OBS_COLOR = "#1f2429";
+      const state = {
+        data: null,
+        selectedIdx: 0,
+        visible: { observed: true, zeya_a: true, zeya_b: true, zeya_c: true, zeya_d: true },
+      };
+
+      const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      function parseUtc(iso) {
+        return new Date(iso);
+      }
+
+      function fmtShortUtc(d) {
+        const m = MONTHS[d.getUTCMonth()];
+        const day = d.getUTCDate();
+        const hh = String(d.getUTCHours()).padStart(2, "0");
+        return `${m} ${day}, ${hh}:00 UTC`;
+      }
+
+      function fmtAxisDay(d) {
+        const m = MONTHS[d.getUTCMonth()];
+        const day = d.getUTCDate();
+        const hh = String(d.getUTCHours()).padStart(2, "0");
+        return hh === "00" ? `${m} ${day}` : `${hh}:00`;
+      }
+
+      function fmtNum(v, digits = 0) {
+        return v === null || v === undefined || Number.isNaN(v) ? "—" : Number(v).toFixed(digits);
+      }
+
+      function fmtSigned(v, digits = 2) {
+        if (v === null || v === undefined || Number.isNaN(v)) return "—";
+        const n = Number(v);
+        return (n >= 0 ? "+" : "") + n.toFixed(digits);
+      }
+
+      function renderSummary(cycle) {
+        const site = state.data.site;
+        const mObs = document.getElementById("mObs");
+        const mObsSub = document.getElementById("mObsSub");
+        if (site.latest_observed_kms !== null) {
+          mObs.innerHTML = `${fmtNum(site.latest_observed_kms, 0)}<span class="metric-unit">km/s</span>`;
+          mObsSub.textContent = site.latest_observed_utc ? fmtShortUtc(parseUtc(site.latest_observed_utc)) : "Latest L1 hourly";
+        } else {
+          mObs.textContent = "—";
+          mObsSub.textContent = "Awaiting L1 telemetry";
+        }
+
+        const primary = cycle.forecasts.zeya_c || cycle.forecasts.zeya_a;
+        const t0Date = parseUtc(cycle.t0_iso);
+        if (primary && primary.length === 72) {
+          let maxVal = -Infinity, maxIdx = 0;
+          primary.forEach((v, i) => { if (v > maxVal) { maxVal = v; maxIdx = i; } });
+          const etaDate = new Date(t0Date.getTime() + (maxIdx + 1) * 3600000);
+          document.getElementById("mPeak").innerHTML = `${fmtNum(maxVal, 0)}<span class="metric-unit">km/s</span>`;
+          document.getElementById("mPeakSub").textContent = `at +${maxIdx + 1}h · ${fmtShortUtc(etaDate)}`;
+          document.getElementById("mHorizons").textContent =
+            `${fmtNum(primary[23], 0)} / ${fmtNum(primary[47], 0)} / ${fmtNum(primary[71], 0)}`;
+        } else {
+          document.getElementById("mPeak").textContent = "—";
+          document.getElementById("mPeakSub").textContent = "Unavailable";
+          document.getElementById("mHorizons").textContent = "—";
+        }
+
+        document.getElementById("mProgress").textContent = `${site.sealed_cycles} / ${site.target_cycles}`;
+        document.getElementById("mProgressSub").textContent =
+          site.matured_cycles > 0
+            ? `${site.matured_cycles} verified · 30-day window`
+            : `0 verified · first matures Dec 8`;
+      }
+
+      function renderLegend() {
+        const el = document.getElementById("legend");
+        el.innerHTML = "";
+        const items = [
+          { id: "observed", name: "Observed (ACE L1)", color: OBS_COLOR, dash: "" },
+          ...state.data.variants,
+        ];
+        items.forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "legend-item" + (state.visible[item.id] ? "" : " is-off");
+          btn.innerHTML = `<span class="legend-swatch ${item.dash ? "is-dashed" : ""}" style="color:${item.color}"></span><span>${item.name}</span>`;
+          btn.addEventListener("click", () => {
+            state.visible[item.id] = !state.visible[item.id];
+            renderLegend();
+            renderChart(state.data.cycles[state.selectedIdx]);
+          });
+          el.appendChild(btn);
+        });
+      }
+
+      function renderChart(cycle) {
+        const svg = document.getElementById("chartSvg");
+        const tooltip = document.getElementById("tooltip");
+        tooltip.style.display = "none";
+
+        const W = 960, H = 390;
+        const pad = { top: 26, right: 64, bottom: 42, left: 54 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        // Build unified hourly grid: index 0..36 = t0-36h..t0 (37 pts), index 37..108 = t0+1h..t0+72h (72 pts)
+        const totalHours = 109; // offsets -36 .. +72
+        const t0Ms = parseUtc(cycle.t0_iso).getTime();
+        const obsAll = new Array(totalHours).fill(null);
+        (cycle.observed_pre || []).forEach((v, i) => { if (i < 37) obsAll[i] = v; });
+        (cycle.observed_post || []).forEach((v, i) => { if (i < 72) obsAll[37 + i] = v; });
+
+        const allVals = [];
+        if (state.visible.observed) obsAll.forEach((v) => { if (v !== null) allVals.push(v); });
+        state.data.variants.forEach((vMeta) => {
+          if (!state.visible[vMeta.id]) return;
+          const arr = cycle.forecasts[vMeta.id];
+          if (arr) arr.forEach((v) => { if (v !== null) allVals.push(v); });
+        });
+
+        const rawMin = allVals.length ? Math.min(...allVals) : 300;
+        const rawMax = allVals.length ? Math.max(...allVals) : 700;
+        const yMin = Math.max(200, Math.floor((rawMin - 35) / 50) * 50);
+        const yMax = Math.max(yMin + 150, Math.ceil((rawMax + 40) / 50) * 50);
+
+        const xAt = (idx) => pad.left + (idx / (totalHours - 1)) * plotW;
+        const yAt = (val) => pad.top + (1 - (val - yMin) / (yMax - yMin)) * plotH;
+
+        const ns = "http://www.w3.org/2000/svg";
+        const mk = (tag, attrs = {}, text = null) => {
+          const el = document.createElementNS(ns, tag);
+          Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, String(v)));
+          if (text !== null) el.textContent = text;
+          return el;
+        };
+
+        svg.innerHTML = "";
+
+        // Subtle forecast background wash
+        const xIssue = xAt(36);
+        svg.appendChild(mk("rect", {
+          x: xIssue, y: pad.top, width: pad.left + plotW - xIssue, height: plotH,
+          fill: "#faf9f5", opacity: "0.65"
+        }));
+
+        // Horizontal grid lines (every 100 km/s, or 50 if narrow)
+        const stepY = (yMax - yMin) <= 250 ? 50 : 100;
+        const regimeLabels = { 400: "Slow", 500: "Moderate", 600: "Fast" };
+        for (let v = Math.ceil(yMin / stepY) * stepY; v <= yMax; v += stepY) {
+          const y = yAt(v);
+          svg.appendChild(mk("line", {
+            x1: pad.left, x2: pad.left + plotW, y1: y, y2: y,
+            stroke: "#eceae3", "stroke-width": 1
+          }));
+          svg.appendChild(mk("text", {
+            x: pad.left - 10, y: y + 4, "text-anchor": "end",
+            fill: "#7c848f", "font-size": 11.5, "font-family": "JetBrains Mono, monospace"
+          }, String(v)));
+          if (regimeLabels[v]) {
+            svg.appendChild(mk("text", {
+              x: pad.left + plotW + 8, y: y + 3.5, "text-anchor": "start",
+              fill: "#9aa1aa", "font-size": 10.5, "font-family": "Inter, sans-serif"
+            }, regimeLabels[v]));
+          }
+        }
+
+        // Y-axis unit label
+        svg.appendChild(mk("text", {
+          x: pad.left - 10, y: pad.top - 10, "text-anchor": "end",
+          fill: "#848c96", "font-size": 11, "font-family": "Inter, sans-serif"
+        }, "km/s"));
+
+        // X-axis ticks every 12 hours
+        for (let idx = 0; idx < totalHours; idx += 12) {
+          const x = xAt(idx);
+          const d = new Date(t0Ms + (idx - 36) * 3600000);
+          svg.appendChild(mk("line", {
+            x1: x, x2: x, y1: pad.top + plotH, y2: pad.top + plotH + 5,
+            stroke: "#c9c5bc", "stroke-width": 1
+          }));
+          svg.appendChild(mk("text", {
+            x, y: pad.top + plotH + 20, "text-anchor": "middle",
+            fill: idx === 36 ? "#191c20" : "#7c848f",
+            "font-weight": idx === 36 ? "600" : "400",
+            "font-size": 11, "font-family": "JetBrains Mono, monospace"
+          }, fmtAxisDay(d)));
+          const offset = idx - 36;
+          if (offset === 24 || offset === 48 || offset === 72) {
+            svg.appendChild(mk("text", {
+              x, y: pad.top + plotH + 34, "text-anchor": "middle",
+              fill: "#9aa1aa", "font-size": 10, "font-family": "Inter, sans-serif"
+            }, `+${offset}h`));
+          }
+        }
+
+        // Bottom axis baseline
+        svg.appendChild(mk("line", {
+          x1: pad.left, x2: pad.left + plotW, y1: pad.top + plotH, y2: pad.top + plotH,
+          stroke: "#d3cfc6", "stroke-width": 1
+        }));
+
+        // Issue-time vertical divider
+        svg.appendChild(mk("line", {
+          x1: xIssue, x2: xIssue, y1: pad.top, y2: pad.top + plotH,
+          stroke: "#9da4ae", "stroke-width": 1, "stroke-dasharray": "3 3"
+        }));
+        svg.appendChild(mk("text", {
+          x: xIssue + 6, y: pad.top + 12,
+          fill: "#5a626d", "font-size": 11, "font-family": "Inter, sans-serif"
+        }, `Issued ${fmtShortUtc(parseUtc(cycle.t0_iso))}`));
+
+        // Helper to draw polyline with NaN gaps + crisp dot for isolated single observations
+        function drawSeries(values, startOffsetIdx, color, strokeWidth, dash, showIsolatedDots = false) {
+          let pathD = "";
+          let penDown = false;
+          for (let i = 0; i < values.length; i++) {
+            const val = values[i];
+            if (val === null || val === undefined || Number.isNaN(val)) {
+              penDown = false;
+              continue;
+            }
+            const x = xAt(startOffsetIdx + i).toFixed(2);
+            const y = yAt(val).toFixed(2);
+            const prevNull = i === 0 || values[i - 1] === null || values[i - 1] === undefined;
+            const nextNull = i === values.length - 1 || values[i + 1] === null || values[i + 1] === undefined;
+            if (showIsolatedDots && prevNull && nextNull) {
+              svg.appendChild(mk("circle", { cx: x, cy: y, r: 2.6, fill: color }));
+            }
+            pathD += (penDown ? `L${x},${y}` : `M${x},${y}`);
+            penDown = true;
+          }
+          if (!pathD) return;
+          const attrs = {
+            d: pathD, fill: "none", stroke: color,
+            "stroke-width": strokeWidth, "stroke-linejoin": "round", "stroke-linecap": "round"
+          };
+          if (dash) attrs["stroke-dasharray"] = dash;
+          svg.appendChild(mk("path", attrs));
+        }
+
+        // Forecast curves
+        state.data.variants.forEach((vMeta) => {
+          if (!state.visible[vMeta.id]) return;
+          const arr = cycle.forecasts[vMeta.id];
+          if (!arr) return;
+          const sw = vMeta.id === "zeya_c" ? 2.4 : (vMeta.id === "zeya_a" ? 1.7 : 2.0);
+          drawSeries(arr, 37, vMeta.color, sw, vMeta.dash, false);
+        });
+
+        // Observed curve drawn on top for visual clarity
+        if (state.visible.observed) {
+          drawSeries(obsAll, 0, OBS_COLOR, 2.2, "", true);
+        }
+
+        // Hover crosshair group
+        const hoverG = mk("g", { style: "display:none" });
+        const hoverLine = mk("line", {
+          x1: 0, x2: 0, y1: pad.top, y2: pad.top + plotH,
+          stroke: "#191c20", "stroke-width": 1, opacity: "0.3"
+        });
+        hoverG.appendChild(hoverLine);
+        const hoverDots = {};
+        ["observed", ...state.data.variants.map((v) => v.id)].forEach((id) => {
+          const color = id === "observed" ? OBS_COLOR : state.data.variants.find((v) => v.id === id).color;
+          const dot = mk("circle", { r: 3.8, fill: "#ffffff", stroke: color, "stroke-width": 2, style: "display:none" });
+          hoverG.appendChild(dot);
+          hoverDots[id] = dot;
+        });
+        svg.appendChild(hoverG);
+
+        // Transparent interaction overlay
+        const overlay = mk("rect", {
+          x: pad.left, y: pad.top, width: plotW, height: plotH,
+          fill: "transparent", style: "cursor:crosshair"
+        });
+
+        function handleMove(clientX) {
+          const rect = svg.getBoundingClientRect();
+          const relX = ((clientX - rect.left) / rect.width) * W;
+          const frac = Math.max(0, Math.min(1, (relX - pad.left) / plotW));
+          const idx = Math.round(frac * (totalHours - 1));
+          const x = xAt(idx);
+          const offsetH = idx - 36;
+          const ts = new Date(t0Ms + offsetH * 3600000);
+
+          hoverG.style.display = "block";
+          hoverLine.setAttribute("x1", x);
+          hoverLine.setAttribute("x2", x);
+
+          const rows = [];
+          const obsVal = state.visible.observed ? obsAll[idx] : null;
+          if (obsVal !== null) {
+            hoverDots.observed.setAttribute("cx", x);
+            hoverDots.observed.setAttribute("cy", yAt(obsVal));
+            hoverDots.observed.style.display = "block";
+            rows.push({ name: "Observed", color: OBS_COLOR, val: obsVal });
+          } else {
+            hoverDots.observed.style.display = "none";
+          }
+
+          state.data.variants.forEach((vMeta) => {
+            const arr = cycle.forecasts[vMeta.id];
+            const val = (state.visible[vMeta.id] && offsetH >= 1 && arr) ? arr[offsetH - 1] : null;
+            if (val !== null && val !== undefined) {
+              hoverDots[vMeta.id].setAttribute("cx", x);
+              hoverDots[vMeta.id].setAttribute("cy", yAt(val));
+              hoverDots[vMeta.id].style.display = "block";
+              rows.push({ name: vMeta.name, color: vMeta.color, val });
+            } else {
+              hoverDots[vMeta.id].style.display = "none";
+            }
+          });
+
+          if (!rows.length) {
+            tooltip.style.display = "none";
+            return;
+          }
+
+          const leadStr = offsetH > 0 ? `+${offsetH}h` : (offsetH === 0 ? "t0" : `${offsetH}h`);
+          tooltip.innerHTML =
+            `<div class="tooltip-time">${fmtShortUtc(ts)} · ${leadStr}</div>` +
+            rows.map((r) =>
+              `<div class="tooltip-row">` +
+              `<span class="tooltip-name"><span class="tooltip-dot" style="background:${r.color}"></span>${r.name}</span>` +
+              `<span class="tooltip-val">${fmtNum(r.val, 1)} km/s</span></div>`
+            ).join("");
+          tooltip.style.display = "block";
+
+          const frameRect = document.getElementById("chartFrame").getBoundingClientRect();
+          const pxX = ((x / W) * rect.width) + (rect.left - frameRect.left);
+          const tipW = tooltip.offsetWidth || 200;
+          const placeLeft = pxX + tipW + 24 > frameRect.width;
+          tooltip.style.left = `${Math.max(8, placeLeft ? pxX - tipW - 14 : pxX + 14)}px`;
+          tooltip.style.top = "20px";
+        }
+
+        overlay.addEventListener("mousemove", (e) => handleMove(e.clientX));
+        overlay.addEventListener("touchmove", (e) => {
+          if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX);
+        }, { passive: true });
+        overlay.addEventListener("mouseleave", () => {
+          hoverG.style.display = "none";
+          tooltip.style.display = "none";
+        });
+        svg.appendChild(overlay);
+      }
+
+      function renderForecastTable(cycle) {
+        document.getElementById("cycleMetaNote").textContent =
+          `Cycle ${fmtShortUtc(parseUtc(cycle.t0_iso))} · Sealed ${fmtShortUtc(parseUtc(cycle.issued_utc))}`;
+
+        const tbody = document.getElementById("forecastTableBody");
+        tbody.innerHTML = "";
+        state.data.variants.forEach((vMeta) => {
+          const arr = cycle.forecasts[vMeta.id];
+          const st = cycle.status[vMeta.id] || "unavailable";
+          const peak = arr ? Math.max(...arr) : null;
+          const peakH = arr ? arr.indexOf(peak) + 1 : null;
+          const stClass = st === "nominal" ? "" : (st === "fallback" ? " is-fallback" : " is-missing");
+          const stLabel = st === "nominal" ? "Nominal" : (st === "fallback" ? "Fallback" : "Unavailable");
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>
+              <div class="variant-cell">
+                <span class="variant-dot" style="background:${vMeta.color}"></span>
+                <div>
+                  <span class="variant-name">${vMeta.name}</span>
+                  <span class="variant-desc">${vMeta.short}</span>
+                </div>
+              </div>
+            </td>
+            <td class="num mono">${arr ? fmtNum(arr[0], 1) : "—"}</td>
+            <td class="num mono">${arr ? fmtNum(arr[23], 1) : "—"}</td>
+            <td class="num mono">${arr ? fmtNum(arr[47], 1) : "—"}</td>
+            <td class="num mono">${arr ? fmtNum(arr[71], 1) : "—"}</td>
+            <td class="num mono">${peak !== null ? `${fmtNum(peak, 1)} <span style="color:#848c96;font-size:11.5px">(+${peakH}h)</span>` : "—"}</td>
+            <td class="num"><span class="status-tag${stClass}">${stLabel}</span></td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      function renderVerification() {
+        const ver = state.data.verification;
+        const note = document.getElementById("verifyNote");
+        const block = document.getElementById("verificationBlock");
+
+        if (!ver || !ver.n_common_origins) {
+          note.textContent = "Awaiting first full 72-hour verification window";
+          block.innerHTML =
+            `<div class="quiet-note">` +
+            `Every cycle is sealed before its first forecast hour (+1h). Matched accuracy metrics ` +
+            `(overall score, Day-3 score, RMSE, and bias on identical observed hours) will appear automatically ` +
+            `once official ACE 1-hour observations cover the first complete 72-hour horizon (expected December 8, 2026).` +
+            `</div>`;
+          return;
+        }
+
+        note.textContent =
+          `${ver.n_common_origins} matched cycles · ${ver.n_valid_cells} valid cells · ` +
+          `${ver.n_distinct_valid_hours} distinct observed hours · identical cells verified: ${ver.identical_cells ? "yes" : "no"}`;
+
+        const rowsHtml = state.data.variants
+          .filter((v) => ver.scores && ver.scores[v.id])
+          .map((v) => {
+            const s = ver.scores[v.id];
+            return `
+              <tr>
+                <td>
+                  <div class="variant-cell">
+                    <span class="variant-dot" style="background:${v.color}"></span>
+                    <span class="variant-name">${v.name}</span>
+                  </div>
+                </td>
+                <td class="num mono">${s.n_origins}</td>
+                <td class="num mono">${s.n_valid_cells}</td>
+                <td class="num mono"><strong>${fmtNum(s.S_final, 2)}</strong></td>
+                <td class="num mono">${fmtNum(s.S_49_72, 2)}</td>
+                <td class="num mono">${fmtNum(s.RMSE, 2)}</td>
+                <td class="num mono">${fmtSigned(s.Bias, 2)}</td>
+              </tr>`;
+          }).join("");
+
+        let cmpHtml = "";
+        if (ver.comparisons && ver.comparisons.zeya_d_minus_zeya_c) {
+          const dc = ver.comparisons.zeya_d_minus_zeya_c;
+          const ca = ver.comparisons.zeya_c_minus_zeya_a;
+          const parts = [];
+          if (dc.delta_S_final !== null) {
+            parts.push(`<span><strong>Zeya-D vs. Zeya-C:</strong> Δ Overall ${fmtSigned(dc.delta_S_final, 2)}, Δ Day-3 ${fmtSigned(dc.delta_S_49_72, 2)}</span>`);
+          }
+          if (ca && ca.delta_S_final !== null) {
+            parts.push(`<span><strong>Zeya-C vs. Zeya-A:</strong> Δ Overall ${fmtSigned(ca.delta_S_final, 2)} (${fmtSigned(ca.pct_gain_S_final, 2)}% gain), Δ Day-3 ${fmtSigned(ca.delta_S_49_72, 2)}</span>`);
+          }
+          if (parts.length) {
+            cmpHtml = `<div class="comparison-line">${parts.join("")}</div>`;
+          }
+        }
+
+        block.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Variant</th>
+                  <th class="num">Cycles</th>
+                  <th class="num">Cells</th>
+                  <th class="num">Overall Score</th>
+                  <th class="num">Day-3 Score</th>
+                  <th class="num">RMSE (km/s)</th>
+                  <th class="num">Bias</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+          </div>
+          ${cmpHtml}
+        `;
+      }
+
+      function renderAll() {
+        const cycle = state.data.cycles[state.selectedIdx];
+        if (!cycle) return;
+        renderSummary(cycle);
+        renderLegend();
+        renderChart(cycle);
+        renderForecastTable(cycle);
+        renderVerification();
+        document.getElementById("updatedFoot").textContent =
+          `Updated ${fmtShortUtc(parseUtc(state.data.site.updated_utc))}`;
+      }
+
+      async function init() {
+        try {
+          const resp = await fetch("data.json?v=" + Date.now());
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          state.data = await resp.json();
+
+          const sel = document.getElementById("cycleSelect");
+          sel.innerHTML = "";
+          state.data.cycles.forEach((c, idx) => {
+            const opt = document.createElement("option");
+            opt.value = String(idx);
+            opt.textContent = fmtShortUtc(parseUtc(c.t0_iso)) + (c.matured ? " · verified" : "");
+            sel.appendChild(opt);
+          });
+          sel.addEventListener("change", (e) => {
+            state.selectedIdx = Number(e.target.value);
+            renderAll();
+          });
+          renderAll();
+        } catch (err) {
+          document.getElementById("chartFrame").innerHTML =
+            `<div class="error-banner">Unable to load latest Zeya forecast data (${err.message}).</div>`;
+        }
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
