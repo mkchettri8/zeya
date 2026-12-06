@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-optics="vellum">
+<html lang="en" data-optics="coronagraph">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -176,6 +176,11 @@
 
     .cycle-picker select:hover {
       background-color: var(--pill-hover);
+    }
+
+    html[data-optics="coronagraph"] .cycle-picker select option {
+      background-color: #0c1322;
+      color: #eef2f7;
     }
 
     .cycle-picker select:focus {
@@ -571,7 +576,7 @@
         </label>
         <button type="button" class="optics-toggle" id="opticsBtn" title="Switch heliospheric optical field mode">
           <span class="optics-glyph"></span>
-          <span id="opticsLabel">Optics: Vellum</span>
+          <span id="opticsLabel">Optics: Coronagraph</span>
         </button>
         <span class="cadence-note" id="cadenceNote">6-hourly UTC</span>
       </div>
@@ -666,10 +671,10 @@
       const canvas = document.getElementById("heliosphereCanvas");
       const ctx = canvas.getContext("2d", { alpha: true });
 
-      const OPTICS_MODES = ["vellum", "coronagraph", "still"];
+      const OPTICS_MODES = ["coronagraph", "vellum", "still"];
       let modeIdx = 0;
       try {
-        const saved = localStorage.getItem("zeya_optics_mode");
+        const saved = localStorage.getItem("zeya_optics_v2");
         const found = OPTICS_MODES.indexOf(saved);
         if (found >= 0) modeIdx = found;
       } catch (_) {}
@@ -729,15 +734,15 @@
 
       function applyThemeAttributes() {
         const mode = OPTICS_MODES[modeIdx];
-        const htmlMode = mode === "coronagraph" ? "coronagraph" : "vellum";
+        const htmlMode = mode === "vellum" ? "vellum" : "coronagraph";
         document.documentElement.setAttribute("data-optics", htmlMode);
         const label = document.getElementById("opticsLabel");
         if (label) {
           label.textContent =
-            mode === "vellum"
-              ? "Optics: Vellum"
-              : mode === "coronagraph"
+            mode === "coronagraph"
               ? "Optics: Coronagraph"
+              : mode === "vellum"
+              ? "Optics: Vellum"
               : "Optics: Still";
         }
       }
@@ -830,7 +835,7 @@
         const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastTime) * 0.001));
         lastTime = nowMs;
         const mode = OPTICS_MODES[modeIdx];
-        const isDark = mode === "coronagraph";
+        const isDark = mode !== "vellum";
         const isStill = mode === "still";
 
         if (!isStill) {
@@ -1376,12 +1381,12 @@
 
       return {
         isCoronagraph() {
-          return OPTICS_MODES[modeIdx] === "coronagraph";
+          return OPTICS_MODES[modeIdx] !== "vellum";
         },
         cycleOptics(onThemeChanged) {
           modeIdx = (modeIdx + 1) % OPTICS_MODES.length;
           try {
-            localStorage.setItem("zeya_optics_mode", OPTICS_MODES[modeIdx]);
+            localStorage.setItem("zeya_optics_v2", OPTICS_MODES[modeIdx]);
           } catch (_) {}
           applyThemeAttributes();
           morphPulse = 1.0;
