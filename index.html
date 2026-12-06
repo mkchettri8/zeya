@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-optics="vellum">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,19 +9,44 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #faf9f5;
-      --surface: #ffffff;
-      --ink: #191c20;
-      --ink-secondary: #5a626d;
-      --ink-muted: #848c96;
-      --rule: #e5e2da;
-      --rule-soft: #f0eee8;
+      --paper: #f9f7f1;
+      --surface: rgba(255, 255, 255, 0.74);
+      --surface-strong: rgba(255, 255, 255, 0.94);
+      --panel-tint: rgba(252, 250, 244, 0.66);
+      --ink: #171a1f;
+      --ink-secondary: #535c68;
+      --ink-muted: #7b8490;
+      --rule: rgba(25, 28, 32, 0.13);
+      --rule-strong: rgba(23, 26, 31, 0.82);
+      --rule-soft: rgba(25, 28, 32, 0.07);
       --accent: #1d4e89;
-      --ok: #256f46;
+      --ok: #1f6f45;
       --warn: #9a5b13;
+      --pill-bg: rgba(255, 255, 255, 0.78);
+      --pill-hover: rgba(255, 255, 255, 0.96);
+      --shadow-glass: 0 10px 34px rgba(28, 34, 44, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.75);
       --serif: "Newsreader", Georgia, "Times New Roman", serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html[data-optics="coronagraph"] {
+      --paper: #060911;
+      --surface: rgba(11, 17, 29, 0.72);
+      --surface-strong: rgba(13, 20, 34, 0.95);
+      --panel-tint: rgba(10, 15, 26, 0.64);
+      --ink: #eef2f7;
+      --ink-secondary: #9aa7b8;
+      --ink-muted: #6f7e92;
+      --rule: rgba(148, 163, 184, 0.16);
+      --rule-strong: rgba(226, 232, 240, 0.55);
+      --rule-soft: rgba(148, 163, 184, 0.09);
+      --accent: #56a8f5;
+      --ok: #3cc884;
+      --warn: #f0a444;
+      --pill-bg: rgba(15, 23, 39, 0.78);
+      --pill-hover: rgba(24, 35, 58, 0.95);
+      --shadow-glass: 0 14px 40px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
     * { box-sizing: border-box; }
@@ -35,12 +60,27 @@
       font-size: 15px;
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    /* 2050 Heliospheric Chrono-Loom Background Canvas */
+    #heliosphereCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
     }
 
     .page {
-      max-width: 1020px;
+      position: relative;
+      z-index: 1;
+      max-width: 1036px;
       margin: 0 auto;
-      padding: 40px 24px 64px;
+      padding: 38px 24px 68px;
     }
 
     /* Header */
@@ -51,20 +91,52 @@
       gap: 20px;
       flex-wrap: wrap;
       padding-bottom: 22px;
-      border-bottom: 1px solid var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .pulse-beacon {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #d97736;
+      box-shadow: 0 0 0 0 rgba(217, 119, 54, 0.55);
+      animation: helioPulse 2.8s infinite cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    html[data-optics="coronagraph"] .pulse-beacon {
+      background: #4cc2ff;
+      box-shadow: 0 0 0 0 rgba(76, 194, 255, 0.65);
+    }
+
+    @keyframes helioPulse {
+      0% { box-shadow: 0 0 0 0 rgba(217, 119, 54, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(217, 119, 54, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 119, 54, 0); }
     }
 
     .brand h1 {
       margin: 0;
       font-family: var(--serif);
       font-weight: 500;
-      font-size: 36px;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
+      font-size: 38px;
+      letter-spacing: -0.022em;
+      line-height: 1.02;
     }
 
     .brand p {
-      margin: 4px 0 0;
+      margin: 5px 0 0;
       color: var(--ink-secondary);
       font-size: 14px;
     }
@@ -72,7 +144,7 @@
     .header-controls {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
@@ -86,7 +158,9 @@
 
     .cycle-picker select {
       appearance: none;
-      background: var(--surface);
+      background-color: var(--pill-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--rule);
       border-radius: 6px;
       padding: 6px 28px 6px 10px;
@@ -94,9 +168,14 @@
       font-size: 12.5px;
       color: var(--ink);
       cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%235a626d' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' fill='none'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%237b8490' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 10px center;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .cycle-picker select:hover {
+      background-color: var(--pill-hover);
     }
 
     .cycle-picker select:focus {
@@ -104,8 +183,40 @@
       outline-offset: 1px;
     }
 
+    .optics-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 5.5px 12px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .optics-toggle:hover {
+      background: var(--pill-hover);
+      border-color: var(--accent);
+    }
+
+    .optics-glyph {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      position: relative;
+      display: inline-block;
+    }
+
     .cadence-note {
-      font-size: 12.5px;
+      font-size: 12px;
       color: var(--ink-muted);
       font-family: var(--mono);
     }
@@ -114,15 +225,21 @@
     .summary-strip {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-bottom: 1px solid var(--rule);
-      padding: 20px 0;
+      margin-top: 18px;
+      padding: 18px 20px;
       gap: 20px;
+      background: var(--panel-tint);
+      backdrop-filter: blur(10px) saturate(130%);
+      -webkit-backdrop-filter: blur(10px) saturate(130%);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      box-shadow: var(--shadow-glass);
     }
 
     .metric-label {
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.065em;
       color: var(--ink-muted);
       margin-bottom: 6px;
     }
@@ -182,7 +299,7 @@
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 18px;
+      gap: 8px 16px;
       align-items: center;
       margin-bottom: 12px;
     }
@@ -193,19 +310,26 @@
       gap: 7px;
       font-size: 13px;
       color: var(--ink);
-      background: transparent;
-      border: 0;
-      padding: 3px 2px;
+      background: var(--pill-bg);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--rule-soft);
+      border-radius: 999px;
+      padding: 3.5px 10px;
       cursor: pointer;
-      transition: opacity 0.15s ease;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+
+    .legend-item:hover {
+      border-color: var(--rule);
     }
 
     .legend-item.is-off {
-      opacity: 0.35;
+      opacity: 0.36;
     }
 
     .legend-swatch {
-      width: 18px;
+      width: 16px;
       height: 0;
       border-top: 2.5px solid currentColor;
       display: inline-block;
@@ -220,9 +344,12 @@
     .chart-frame {
       position: relative;
       background: var(--surface);
+      backdrop-filter: blur(12px) saturate(135%);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
       border: 1px solid var(--rule);
-      border-radius: 6px;
+      border-radius: 8px;
       padding: 16px 14px 10px;
+      box-shadow: var(--shadow-glass);
     }
 
     .chart-svg {
@@ -235,13 +362,15 @@
     .tooltip {
       position: absolute;
       pointer-events: none;
-      background: rgba(255, 255, 255, 0.97);
+      background: var(--surface-strong);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--rule);
       border-radius: 6px;
       padding: 10px 12px;
       font-size: 12.5px;
-      box-shadow: 0 6px 20px rgba(25, 28, 32, 0.08);
-      min-width: 190px;
+      box-shadow: 0 8px 24px rgba(10, 14, 22, 0.16);
+      min-width: 194px;
       display: none;
       z-index: 10;
     }
@@ -284,7 +413,17 @@
       color: var(--ink);
     }
 
-    /* Tables */
+    /* Glass Panels for Tables */
+    .glass-panel {
+      background: var(--panel-tint);
+      backdrop-filter: blur(10px) saturate(130%);
+      -webkit-backdrop-filter: blur(10px) saturate(130%);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 6px 18px 10px;
+      box-shadow: var(--shadow-glass);
+    }
+
     .table-wrap {
       overflow-x: auto;
     }
@@ -302,8 +441,8 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ink-muted);
-      padding: 10px 10px 10px 0;
-      border-bottom: 1px solid var(--ink);
+      padding: 11px 10px 10px 0;
+      border-bottom: 1px solid var(--rule-strong);
     }
 
     thead th.num, tbody td.num {
@@ -320,7 +459,7 @@
     }
 
     tbody tr:last-child td {
-      border-bottom-color: var(--rule);
+      border-bottom-color: transparent;
     }
 
     .variant-cell {
@@ -363,12 +502,15 @@
     .status-tag.is-missing { color: var(--ink-muted); }
 
     .quiet-note {
-      padding: 16px 0;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
+      padding: 16px 18px;
+      background: var(--panel-tint);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
       color: var(--ink-secondary);
       font-size: 14px;
-      max-width: 74ch;
+      box-shadow: var(--shadow-glass);
     }
 
     .comparison-line {
@@ -402,16 +544,23 @@
 
     @media (max-width: 760px) {
       .page { padding: 24px 16px 48px; }
-      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .brand h1 { font-size: 30px; }
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 14px 14px; }
+      .brand h1 { font-size: 31px; }
       .metric-value { font-size: 23px; }
+      .glass-panel { padding: 4px 12px 8px; }
     }
   </style>
 </head>
 <body>
+  <canvas id="heliosphereCanvas" aria-hidden="true"></canvas>
+
   <div class="page">
     <header>
       <div class="brand">
+        <div class="brand-eyebrow">
+          <span class="pulse-beacon"></span>
+          <span id="helioReadout">L1 HELIOSPHERIC CHRONO-FIELD · 0.99 AU</span>
+        </div>
         <h1>Zeya</h1>
         <p>72-Hour Solar Wind Speed Forecast</p>
       </div>
@@ -420,6 +569,10 @@
           <span>Forecast cycle</span>
           <select id="cycleSelect" aria-label="Select forecast cycle"></select>
         </label>
+        <button type="button" class="optics-toggle" id="opticsBtn" title="Switch heliospheric optical field mode">
+          <span class="optics-glyph"></span>
+          <span id="opticsLabel">Optics: Vellum</span>
+        </button>
         <span class="cadence-note" id="cadenceNote">6-hourly UTC</span>
       </div>
     </header>
@@ -464,23 +617,25 @@
         <h2>Variant Comparison</h2>
         <span class="section-note" id="cycleMetaNote"></span>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Variant</th>
-              <th class="num">+1h</th>
-              <th class="num">+24h</th>
-              <th class="num">+48h</th>
-              <th class="num">+72h</th>
-              <th class="num">72h Peak</th>
-              <th class="num" id="cycleRmseHead">RMSE</th>
-              <th class="num">Bias</th>
-              <th class="num">Status</th>
-            </tr>
-          </thead>
-          <tbody id="forecastTableBody"></tbody>
-        </table>
+      <div class="glass-panel">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Variant</th>
+                <th class="num">+1h</th>
+                <th class="num">+24h</th>
+                <th class="num">+48h</th>
+                <th class="num">+72h</th>
+                <th class="num">72h Peak</th>
+                <th class="num" id="cycleRmseHead">RMSE</th>
+                <th class="num">Bias</th>
+                <th class="num">Status</th>
+              </tr>
+            </thead>
+            <tbody id="forecastTableBody"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -501,8 +656,760 @@
   </div>
 
   <script>
+    /* =========================================================================
+       2050 HELIOSPHERIC CHRONO-LOOM & MAGNETOPAUSE INTERFEROMETER ENGINE
+       Physics-coupled 3D Parker Spiral caustics + hexagonal MHD tensor field +
+       interactive parabolic magnetopause bow-shock deflection driven by live
+       Zeya 72-hour solar wind speed profiles. Zero external dependencies.
+       ========================================================================= */
+    const HelioLoom = (function () {
+      const canvas = document.getElementById("heliosphereCanvas");
+      const ctx = canvas.getContext("2d", { alpha: true });
+
+      const OPTICS_MODES = ["vellum", "coronagraph", "still"];
+      let modeIdx = 0;
+      try {
+        const saved = localStorage.getItem("zeya_optics_mode");
+        const found = OPTICS_MODES.indexOf(saved);
+        if (found >= 0) modeIdx = found;
+      } catch (_) {}
+
+      let W = window.innerWidth;
+      let H = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Live telemetry state coupled from Zeya data.json
+      const targetProfile = new Float32Array(72);
+      const currentProfile = new Float32Array(72);
+      for (let i = 0; i < 72; i++) {
+        const v = 420 + 85 * Math.sin((i / 72) * Math.PI * 1.4);
+        targetProfile[i] = v;
+        currentProfile[i] = v;
+      }
+      let obsSpeed = 395;
+      let peakSpeed = 560;
+      let morphPulse = 0; // shock ring triggered when user switches forecast cycle
+
+      // Pointer / Magnetopause obstacle state
+      const pointer = {
+        x: W * 0.34,
+        y: H * 0.56,
+        sx: W * 0.34,
+        sy: H * 0.56,
+        active: false,
+        lastMoveMs: 0,
+        scrollY: 0,
+      };
+
+      // Pre-allocated quantized solar-wind plasma wavepackets
+      const N_QUANTA = 96;
+      const quanta = [];
+      for (let i = 0; i < N_QUANTA; i++) {
+        quanta.push({
+          arm: i % 32,
+          s: (i / N_QUANTA + Math.random() * 0.08) % 1,
+          jitter: (Math.random() - 0.5) * 0.035,
+          gain: 0.72 + Math.random() * 0.56,
+        });
+      }
+
+      // Static astrometric reference stars for Coronagraph mode
+      const N_STARS = 110;
+      const stars = [];
+      for (let i = 0; i < N_STARS; i++) {
+        const seed = Math.sin(i * 127.1 + 311.7) * 43758.5453;
+        const seed2 = Math.sin(i * 269.5 + 183.3) * 43758.5453;
+        stars.push({
+          u: seed - Math.floor(seed),
+          v: seed2 - Math.floor(seed2),
+          r: 0.45 + ((i * 19) % 10) * 0.09,
+          twinkle: (i * 0.73) % (Math.PI * 2),
+        });
+      }
+
+      function applyThemeAttributes() {
+        const mode = OPTICS_MODES[modeIdx];
+        const htmlMode = mode === "coronagraph" ? "coronagraph" : "vellum";
+        document.documentElement.setAttribute("data-optics", htmlMode);
+        const label = document.getElementById("opticsLabel");
+        if (label) {
+          label.textContent =
+            mode === "vellum"
+              ? "Optics: Vellum"
+              : mode === "coronagraph"
+              ? "Optics: Coronagraph"
+              : "Optics: Still";
+        }
+      }
+
+      function resize() {
+        W = window.innerWidth;
+        H = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      // 3D tilted ecliptic projection onto 2D viewport
+      function project3D(x3, y3, z3, cx, cy, tiltX, tiltY, scale) {
+        // Rotate around X (ecliptic inclination) then subtle Y roll
+        const cosX = Math.cos(tiltX), sinX = Math.sin(tiltX);
+        const cosY = Math.cos(tiltY), sinY = Math.sin(tiltY);
+        const y1 = y3 * cosX - z3 * sinX;
+        const z1 = y3 * sinX + z3 * cosX;
+        const x2 = x3 * cosY + z1 * sinY;
+        const z2 = -x3 * sinY + z1 * cosY;
+        const fov = 980;
+        const persp = fov / Math.max(260, fov + z2 * scale * 0.55);
+        return {
+          x: cx + x2 * scale * persp,
+          y: cy + y1 * scale * persp,
+          p: persp,
+          z: z2,
+        };
+      }
+
+      // Parabolic MHD magnetopause deflection around obstacle (ox, oy) facing sun (sx, sy)
+      function deflectAroundMagnetopause(px, py, ox, oy, sunX, sunY, standOff) {
+        const dxS = sunX - ox;
+        const dyS = sunY - oy;
+        const distS = Math.hypot(dxS, dyS) || 1;
+        // Unit vector pointing sunward from obstacle
+        const ux = dxS / distS;
+        const uy = dyS / distS;
+        // Perpendicular vector
+        const vx = -uy;
+        const vy = ux;
+
+        const rx = px - ox;
+        const ry = py - oy;
+        // Coordinates in bow-shock frame (+xi = sunward, eta = flank)
+        const xi = rx * ux + ry * uy;
+        const eta = rx * vx + ry * vy;
+        const r2 = xi * xi + eta * eta;
+        const shieldR = standOff * 2.55;
+        if (r2 > shieldR * shieldR || r2 < 0.01) {
+          return { x: px, y: py, shock: 0 };
+        }
+        const r = Math.sqrt(r2);
+        // Parabolic bow shock locus: xi_bow = standOff - eta^2 / (3.4 * standOff)
+        const xiBow = standOff - (eta * eta) / (3.4 * standOff);
+        const bowDist = Math.abs(xi - xiBow);
+        const shock = xi > -standOff * 1.5
+          ? Math.exp(-(bowDist * bowDist) / (2 * (standOff * 0.24) * (standOff * 0.24))) *
+            Math.max(0, 1 - Math.abs(eta) / (standOff * 2.2))
+          : 0;
+
+        // Smooth dipole-like streamline draping around magnetopause cavity
+        if (r < standOff * 1.95) {
+          const push = Math.pow(1 - r / (standOff * 1.95), 2) * standOff * 0.72;
+          const sideSign = eta >= 0 ? 1 : -1;
+          // Push radially outward + drape toward flanks
+          const nx = (rx / r) * 0.55 + vx * sideSign * 0.82 - ux * 0.22;
+          const ny = (ry / r) * 0.55 + vy * sideSign * 0.82 - uy * 0.22;
+          return { x: px + nx * push, y: py + ny * push, shock };
+        }
+        return { x: px, y: py, shock };
+      }
+
+      function updateReadout() {
+        const el = document.getElementById("helioReadout");
+        if (!el) return;
+        // Exact Parker spiral garden-hose angle at L1 (0.99 AU): tan(psi) = Omega * r / V_sw
+        // Omega_synodic = 2.662e-6 rad/s, r_L1 = 1.481e8 km => Omega * r ≈ 394.2 km/s
+        const vRef = Math.max(250, obsSpeed || 400);
+        const psiDeg = (Math.atan2(394.2, vRef) * 180) / Math.PI;
+        el.textContent = `L1 HELIOSPHERIC FIELD · 0.99 AU · PARKER ψ ${psiDeg.toFixed(1)}°`;
+      }
+
+      let lastTime = performance.now();
+      let simTime = 0;
+
+      function renderFrame(nowMs) {
+        const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastTime) * 0.001));
+        lastTime = nowMs;
+        const mode = OPTICS_MODES[modeIdx];
+        const isDark = mode === "coronagraph";
+        const isStill = mode === "still";
+
+        if (!isStill) {
+          simTime += dt;
+        }
+
+        // Smoothly morph 72-hour profile toward active cycle forecast
+        for (let i = 0; i < 72; i++) {
+          currentProfile[i] += (targetProfile[i] - currentProfile[i]) * Math.min(1, dt * 5.5);
+        }
+        if (morphPulse > 0.002) {
+          morphPulse *= Math.pow(0.22, dt);
+        } else {
+          morphPulse = 0;
+        }
+
+        // Smooth pointer tracking
+        const pointerFresh = nowMs - pointer.lastMoveMs < 6500 && pointer.active;
+        pointer.sx += (pointer.x - pointer.sx) * Math.min(1, dt * 9.0);
+        pointer.sy += (pointer.y - pointer.sy) * Math.min(1, dt * 9.0);
+
+        ctx.clearRect(0, 0, W, H);
+
+        const minDim = Math.min(W, H);
+        const maxDim = Math.max(W, H);
+        const scrollShift = Math.max(-220, -pointer.scrollY * 0.14);
+
+        // Coronal singularity focal anchor (upper-right sky corridor)
+        const sunX = W * (W < 760 ? 0.80 : 0.78) + ((pointer.sx / W) - 0.5) * -18;
+        const sunY = H * (W < 760 ? 0.14 : 0.19) + scrollShift * 0.45 + ((pointer.sy / H) - 0.5) * -14;
+
+        // 3D ecliptic tilt angles with subtle breathing & pointer parallax
+        const tiltX = 0.96 + Math.sin(simTime * 0.17) * 0.035 + ((pointer.sy / H) - 0.5) * 0.08;
+        const tiltY = -0.26 + Math.cos(simTime * 0.13) * 0.03 + ((pointer.sx / W) - 0.5) * 0.08;
+        const fieldScale = maxDim * 0.82;
+
+        // 1. Ambient atmospheric wash + Coronagraph reference starfield
+        if (isDark) {
+          const bgGrad = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, maxDim * 0.95);
+          bgGrad.addColorStop(0, "rgba(32, 58, 98, 0.34)");
+          bgGrad.addColorStop(0.32, "rgba(18, 30, 54, 0.18)");
+          bgGrad.addColorStop(1, "rgba(6, 9, 17, 0)");
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, W, H);
+
+          for (let i = 0; i < N_STARS; i++) {
+            const st = stars[i];
+            const sx = st.u * W;
+            const sy = ((st.v * H + scrollShift * 0.15) % H + H) % H;
+            const tw = 0.25 + 0.35 * Math.sin(simTime * 0.9 + st.twinkle);
+            ctx.fillStyle = `rgba(216, 230, 255, ${tw.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        } else {
+          // Dichroic optical vellum coronal glow
+          const vellumGrad = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, maxDim * 0.88);
+          vellumGrad.addColorStop(0, "rgba(226, 142, 68, 0.17)");
+          vellumGrad.addColorStop(0.24, "rgba(196, 118, 56, 0.075)");
+          vellumGrad.addColorStop(0.55, "rgba(29, 78, 137, 0.045)");
+          vellumGrad.addColorStop(1, "rgba(249, 247, 241, 0)");
+          ctx.fillStyle = vellumGrad;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // Compute autonomous L1 Sentinel position on 0.99 AU ellipse (used too if pointer idle)
+        const l1OrbitAngle = simTime * 0.085 + 2.35;
+        const rL1Norm = 0.68;
+        const l1Node = project3D(
+          Math.cos(l1OrbitAngle) * rL1Norm,
+          Math.sin(l1OrbitAngle) * rL1Norm,
+          0,
+          sunX,
+          sunY,
+          tiltX,
+          tiltY,
+          fieldScale
+        );
+
+        const obstX = pointerFresh ? pointer.sx : l1Node.x;
+        const obstY = pointerFresh ? pointer.sy : l1Node.y;
+        const standOff = pointerFresh ? 48 : 34;
+
+        // 2. Full-Viewport Hexagonal MHD Magnetic Tensor Needle Lattice
+        const spacing = W < 760 ? 56 : 48;
+        const cols = Math.ceil(W / spacing) + 2;
+        const rows = Math.ceil(H / (spacing * 0.866)) + 2;
+        const omegaRot = simTime * 0.24;
+
+        ctx.lineWidth = 0.85;
+        for (let r = 0; r < rows; r++) {
+          const gy = r * spacing * 0.866 - 12;
+          const rowOffset = (r & 1) * (spacing * 0.5);
+          for (let c = 0; c < cols; c++) {
+            const gx = c * spacing + rowOffset - 12;
+            const dx = gx - sunX;
+            const dy = gy - sunY;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 42) continue;
+
+            // Local Parker spiral pitch angle + outward Alfvén torsional ripple
+            const radialNorm = Math.min(1.3, dist / (maxDim * 0.72));
+            const hIdx = Math.min(71, Math.max(0, Math.floor(radialNorm * 62)));
+            const localV = currentProfile[hIdx];
+            const pitch = Math.atan2(394.2 * radialNorm, Math.max(260, localV));
+            const baseAng = Math.atan2(dy, dx);
+            const alfven = 0.14 * Math.sin(dist * 0.028 - simTime * 2.1 + Math.sin(baseAng * 3));
+            let fieldAng = baseAng + pitch + alfven;
+
+            // Deflect needle near Magnetopause Bow-Shock
+            const def = deflectAroundMagnetopause(gx, gy, obstX, obstY, sunX, sunY, standOff);
+            if (def.shock > 0.02 || Math.hypot(def.x - gx, def.y - gy) > 0.4) {
+              fieldAng += Math.atan2(def.y - gy, def.x - gx) * 0.28;
+            }
+
+            const halfLen = 3.4 + def.shock * 3.8 + (localV > 520 ? 1.1 : 0);
+            const ca = Math.cos(fieldAng);
+            const sa = Math.sin(fieldAng);
+
+            const baseAlpha = isDark
+              ? 0.085 + def.shock * 0.42 + (1 - Math.min(1, dist / maxDim)) * 0.08
+              : 0.085 + def.shock * 0.36 + (1 - Math.min(1, dist / maxDim)) * 0.075;
+
+            if (def.shock > 0.16) {
+              ctx.strokeStyle = isDark
+                ? `rgba(86, 194, 255, ${baseAlpha.toFixed(3)})`
+                : `rgba(29, 78, 137, ${baseAlpha.toFixed(3)})`;
+            } else {
+              ctx.strokeStyle = isDark
+                ? `rgba(148, 174, 212, ${baseAlpha.toFixed(3)})`
+                : `rgba(92, 82, 68, ${baseAlpha.toFixed(3)})`;
+            }
+
+            ctx.beginPath();
+            ctx.moveTo(def.x - ca * halfLen, def.y - sa * halfLen);
+            ctx.lineTo(def.x + ca * halfLen, def.y + sa * halfLen);
+            ctx.stroke();
+          }
+        }
+
+        // 3. 3D Ecliptic Isochrone Astrolabe Rings (+24h / +48h / +72h L1)
+        const rings = [
+          { r: 0.25, label: "+24H · 0.33 AU", ticks: 48, spin: 0.07 },
+          { r: 0.465, label: "+48H · 0.66 AU", ticks: 64, spin: -0.045 },
+          { r: rL1Norm, label: "+72H · L1 SENTINEL 0.99 AU", ticks: 96, spin: 0.028 },
+        ];
+
+        rings.forEach((rg, rIdx) => {
+          ctx.beginPath();
+          const segs = 128;
+          for (let s = 0; s <= segs; s++) {
+            const a = (s / segs) * Math.PI * 2;
+            const pt = project3D(
+              Math.cos(a) * rg.r,
+              Math.sin(a) * rg.r,
+              0,
+              sunX,
+              sunY,
+              tiltX,
+              tiltY,
+              fieldScale
+            );
+            if (s === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.lineWidth = rIdx === 2 ? 1.05 : 0.75;
+          ctx.strokeStyle = isDark
+            ? rIdx === 2
+              ? "rgba(86, 184, 255, 0.28)"
+              : "rgba(148, 163, 184, 0.15)"
+            : rIdx === 2
+            ? "rgba(29, 78, 137, 0.24)"
+            : "rgba(120, 102, 78, 0.16)";
+          ctx.stroke();
+
+          // Precision Vernier sapphire micro-graduations along each 3D orbit
+          const phase = simTime * rg.spin;
+          ctx.beginPath();
+          for (let t = 0; t < rg.ticks; t++) {
+            const a = (t / rg.ticks) * Math.PI * 2 + phase;
+            const tickSpan = t % 8 === 0 ? 0.014 : 0.0065;
+            const pIn = project3D(
+              Math.cos(a) * (rg.r - tickSpan),
+              Math.sin(a) * (rg.r - tickSpan),
+              0,
+              sunX,
+              sunY,
+              tiltX,
+              tiltY,
+              fieldScale
+            );
+            const pOut = project3D(
+              Math.cos(a) * (rg.r + tickSpan),
+              Math.sin(a) * (rg.r + tickSpan),
+              0,
+              sunX,
+              sunY,
+              tiltX,
+              tiltY,
+              fieldScale
+            );
+            ctx.moveTo(pIn.x, pIn.y);
+            ctx.lineTo(pOut.x, pOut.y);
+          }
+          ctx.lineWidth = 0.75;
+          ctx.strokeStyle = isDark
+            ? "rgba(186, 214, 255, 0.22)"
+            : "rgba(155, 104, 54, 0.22)";
+          ctx.stroke();
+
+          // Subtle coordinate label anchored on sunward quadrant of each ellipse
+          const lblAng = 2.58 + rIdx * 0.16;
+          const lblPt = project3D(
+            Math.cos(lblAng) * (rg.r + 0.018),
+            Math.sin(lblAng) * (rg.r + 0.018),
+            0,
+            sunX,
+            sunY,
+            tiltX,
+            tiltY,
+            fieldScale
+          );
+          ctx.font = "500 9.5px 'JetBrains Mono', monospace";
+          ctx.fillStyle = isDark
+            ? "rgba(162, 192, 232, 0.46)"
+            : "rgba(92, 82, 70, 0.46)";
+          ctx.fillText(rg.label, lblPt.x, lblPt.y);
+        });
+
+        // 4. 3D Parker Spiral Flux Loom & Stream-Interaction Caustic Folds
+        const N_ARMS = 32;
+        const STEPS = 52;
+        const innerR = 0.045;
+        const outerR = 1.05;
+
+        for (let arm = 0; arm < N_ARMS; arm++) {
+          const basePhi = (arm / N_ARMS) * Math.PI * 2 - omegaRot * 0.55;
+          // Two-sector heliospheric magnetic polarity (+B_r warm amber/copper, -B_r cobalt/cyan)
+          const awaySector = Math.sin(basePhi + omegaRot * 0.2) >= 0;
+
+          let phi = basePhi;
+          let prevPt = null;
+
+          ctx.beginPath();
+          let maxCompression = 0;
+
+          for (let s = 0; s <= STEPS; s++) {
+            const frac = s / STEPS;
+            const r3 = innerR + frac * (outerR - innerR);
+            const hIdx = Math.min(71, Math.floor(frac * 71));
+            const vNow = currentProfile[hIdx];
+            const vPrev = currentProfile[Math.max(0, hIdx - 4)];
+            const compression = Math.max(0, (vNow - vPrev) / 65);
+            if (compression > maxCompression) maxCompression = compression;
+
+            // Integrate Parker spiral d(phi)/dr = -Omega / V(r)
+            phi -= (0.036 * 430) / Math.max(260, vNow);
+
+            // Subtle heliospheric current-sheet 3D ballerina-skirt warp in Z!
+            const zWarp =
+              0.042 *
+              Math.sin(phi * 2 + simTime * 0.35) *
+              frac *
+              (1 + (peakSpeed - 420) / 400);
+
+            const p3 = project3D(
+              Math.cos(phi) * r3,
+              Math.sin(phi) * r3,
+              zWarp,
+              sunX,
+              sunY,
+              tiltX,
+              tiltY,
+              fieldScale
+            );
+            const def = deflectAroundMagnetopause(p3.x, p3.y, obstX, obstY, sunX, sunY, standOff);
+
+            if (s === 0) ctx.moveTo(def.x, def.y);
+            else ctx.lineTo(def.x, def.y);
+            prevPt = def;
+          }
+
+          const highlightArm = arm % 4 === 0;
+          const alpha = isDark
+            ? (highlightArm ? 0.30 : 0.14) + Math.min(0.16, maxCompression * 0.12)
+            : (highlightArm ? 0.24 : 0.115) + Math.min(0.14, maxCompression * 0.10);
+
+          ctx.lineWidth = highlightArm ? 1.25 : 0.75;
+          if (awaySector) {
+            ctx.strokeStyle = isDark
+              ? `rgba(244, 158, 66, ${alpha.toFixed(3)})`
+              : `rgba(196, 98, 38, ${alpha.toFixed(3)})`;
+          } else {
+            ctx.strokeStyle = isDark
+              ? `rgba(76, 178, 250, ${alpha.toFixed(3)})`
+              : `rgba(29, 78, 137, ${alpha.toFixed(3)})`;
+          }
+          ctx.stroke();
+
+          // Chromatic dispersion caustic twin filament on primary sector boundaries
+          if (highlightArm) {
+            ctx.save();
+            ctx.translate(1.6, -1.2);
+            ctx.lineWidth = 0.65;
+            ctx.strokeStyle = isDark
+              ? awaySector
+                ? "rgba(255, 220, 140, 0.16)"
+                : "rgba(156, 232, 255, 0.16)"
+              : awaySector
+              ? "rgba(218, 152, 52, 0.15)"
+              : "rgba(56, 132, 188, 0.14)";
+            ctx.stroke();
+            ctx.restore();
+          }
+        }
+
+        // 5. Quantized Solar-Wind Ion Wavepackets (Tapered Curved Filaments along Spiral)
+        for (let q = 0; q < N_QUANTA; q++) {
+          const pkt = quanta[q];
+          const hIdx = Math.min(71, Math.floor(pkt.s * 71));
+          const speedKms = currentProfile[hIdx];
+          if (!isStill) {
+            pkt.s += dt * (speedKms / 4600) * pkt.gain;
+            if (pkt.s >= 1) pkt.s -= 1;
+          }
+
+          const basePhi = (pkt.arm / N_ARMS) * Math.PI * 2 - omegaRot * 0.55 + pkt.jitter;
+          const awaySector = Math.sin(basePhi + omegaRot * 0.2) >= 0;
+
+          // Trace short 5-point curved packet along spiral arm
+          ctx.beginPath();
+          const trailLen = 0.042 * (speedKms / 440);
+          for (let k = 0; k < 5; k++) {
+            const sf = Math.max(0.01, pkt.s - (k / 4) * trailLen);
+            const r3 = innerR + sf * (outerR - innerR);
+            const phiApprox = basePhi - sf * STEPS * ((0.036 * 430) / Math.max(260, speedKms));
+            const zWarp = 0.042 * Math.sin(phiApprox * 2 + simTime * 0.35) * sf;
+            const p3 = project3D(
+              Math.cos(phiApprox) * r3,
+              Math.sin(phiApprox) * r3,
+              zWarp,
+              sunX,
+              sunY,
+              tiltX,
+              tiltY,
+              fieldScale
+            );
+            const def = deflectAroundMagnetopause(p3.x, p3.y, obstX, obstY, sunX, sunY, standOff);
+            if (k === 0) ctx.moveTo(def.x, def.y);
+            else ctx.lineTo(def.x, def.y);
+          }
+
+          const fade = Math.sin(pkt.s * Math.PI);
+          const qAlpha = (isDark ? 0.62 : 0.50) * fade;
+          ctx.lineWidth = speedKms > 520 ? 1.65 : 1.25;
+          ctx.strokeStyle = awaySector
+            ? isDark
+              ? `rgba(255, 184, 92, ${qAlpha.toFixed(3)})`
+              : `rgba(204, 94, 32, ${qAlpha.toFixed(3)})`
+            : isDark
+            ? `rgba(104, 206, 255, ${qAlpha.toFixed(3)})`
+            : `rgba(29, 88, 152, ${qAlpha.toFixed(3)})`;
+          ctx.stroke();
+        }
+
+        // 6. Cycle-Switch Temporal Morph Wave (expands across heliosphere on dropdown change)
+        if (morphPulse > 0.01) {
+          const rWave = (1 - morphPulse) * 0.95;
+          ctx.beginPath();
+          for (let s = 0; s <= 96; s++) {
+            const a = (s / 96) * Math.PI * 2;
+            const pt = project3D(
+              Math.cos(a) * rWave,
+              Math.sin(a) * rWave,
+              0,
+              sunX,
+              sunY,
+              tiltX,
+              tiltY,
+              fieldScale
+            );
+            if (s === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.lineWidth = 2.0;
+          ctx.strokeStyle = isDark
+            ? `rgba(120, 212, 255, ${(morphPulse * 0.55).toFixed(3)})`
+            : `rgba(208, 108, 42, ${(morphPulse * 0.45).toFixed(3)})`;
+          ctx.stroke();
+        }
+
+        // 7. Parabolic Magnetopause Bow-Shock Arc (around live cursor or L1 Sentinel)
+        const dxSun = sunX - obstX;
+        const dySun = sunY - obstY;
+        const angToSun = Math.atan2(dySun, dxSun);
+
+        ctx.save();
+        ctx.translate(obstX, obstY);
+        ctx.rotate(angToSun);
+
+        // Outer Mach bow-shock parabola & inner magnetopause stand-off arc
+        for (let layer = 0; layer < 2; layer++) {
+          const d0 = standOff * (layer === 0 ? 1.0 : 0.68);
+          const span = standOff * (layer === 0 ? 1.85 : 1.25);
+          ctx.beginPath();
+          for (let j = -24; j <= 24; j++) {
+            const eta = (j / 24) * span;
+            const xi = d0 - (eta * eta) / (3.4 * d0);
+            if (j === -24) ctx.moveTo(xi, eta);
+            else ctx.lineTo(xi, eta);
+          }
+          ctx.lineWidth = layer === 0 ? 1.25 : 0.85;
+          const arcAlpha = pointerFresh ? (layer === 0 ? 0.42 : 0.26) : layer === 0 ? 0.28 : 0.16;
+          ctx.strokeStyle = isDark
+            ? layer === 0
+              ? `rgba(96, 205, 255, ${arcAlpha})`
+              : `rgba(255, 186, 98, ${arcAlpha})`
+            : layer === 0
+            ? `rgba(29, 78, 137, ${arcAlpha})`
+            : `rgba(202, 102, 38, ${arcAlpha})`;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Crisp L1 Sentinel diamond marker on the +72h / 0.99 AU orbit
+        ctx.save();
+        ctx.translate(l1Node.x, l1Node.y);
+        ctx.rotate(Math.PI / 4);
+        ctx.strokeStyle = isDark ? "rgba(116, 212, 255, 0.78)" : "rgba(29, 78, 137, 0.68)";
+        ctx.fillStyle = isDark ? "rgba(6, 9, 17, 0.9)" : "rgba(255, 255, 255, 0.92)";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.rect(-4, -4, 8, 8);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // 8. Occulted Coronal Singularity & Solar p-Mode Harmonic Iris
+        const occR = W < 760 ? 22 : 29;
+        // Radial coronal helmet streamers
+        const nRays = 44;
+        for (let i = 0; i < nRays; i++) {
+          const a = (i / nRays) * Math.PI * 2 + simTime * 0.04;
+          const harmonic =
+            0.55 +
+            0.3 * Math.cos(3 * a - simTime * 0.5) +
+            0.25 * Math.sin(5 * a + simTime * 0.35);
+          const rIn = occR + 3;
+          const rOut = occR + 14 + harmonic * (W < 760 ? 26 : 42) * (peakSpeed / 480);
+          ctx.beginPath();
+          ctx.moveTo(sunX + Math.cos(a) * rIn, sunY + Math.sin(a) * rIn);
+          ctx.lineTo(sunX + Math.cos(a) * rOut, sunY + Math.sin(a) * rOut);
+          ctx.lineWidth = i % 3 === 0 ? 1.1 : 0.65;
+          ctx.strokeStyle = isDark
+            ? `rgba(255, 196, 118, ${(0.12 + harmonic * 0.18).toFixed(3)})`
+            : `rgba(206, 108, 42, ${(0.11 + harmonic * 0.15).toFixed(3)})`;
+          ctx.stroke();
+        }
+
+        // Acoustic p-mode standing wave petal envelope around occulting disk
+        ctx.beginPath();
+        for (let s = 0; s <= 120; s++) {
+          const a = (s / 120) * Math.PI * 2;
+          const dr =
+            2.4 * Math.sin(6 * a + simTime * 1.6) +
+            1.6 * Math.cos(4 * a - simTime * 1.1);
+          const rr = occR + 5.5 + dr;
+          const px = sunX + Math.cos(a) * rr;
+          const py = sunY + Math.sin(a) * rr;
+          if (s === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.lineWidth = 0.95;
+        ctx.strokeStyle = isDark ? "rgba(255, 206, 134, 0.45)" : "rgba(196, 98, 38, 0.38)";
+        ctx.stroke();
+
+        // Precision coronagraph occulting disk & registration reticle
+        ctx.beginPath();
+        ctx.arc(sunX, sunY, occR, 0, Math.PI * 2);
+        ctx.fillStyle = isDark ? "rgba(7, 11, 20, 0.92)" : "rgba(249, 247, 241, 0.90)";
+        ctx.fill();
+        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = isDark ? "rgba(255, 192, 108, 0.62)" : "rgba(184, 92, 36, 0.52)";
+        ctx.stroke();
+
+        // Inner reticle crosshair
+        ctx.beginPath();
+        ctx.moveTo(sunX - 6, sunY);
+        ctx.lineTo(sunX + 6, sunY);
+        ctx.moveTo(sunX, sunY - 6);
+        ctx.lineTo(sunX, sunY + 6);
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = isDark ? "rgba(148, 184, 232, 0.45)" : "rgba(90, 82, 72, 0.42)";
+        ctx.stroke();
+
+        if (!document.hidden) {
+          requestAnimationFrame(renderFrame);
+        }
+      }
+
+      window.addEventListener("resize", resize, { passive: true });
+      window.addEventListener(
+        "mousemove",
+        (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+          pointer.lastMoveMs = performance.now();
+        },
+        { passive: true }
+      );
+      window.addEventListener(
+        "touchmove",
+        (e) => {
+          if (e.touches && e.touches[0]) {
+            pointer.x = e.touches[0].clientX;
+            pointer.y = e.touches[0].clientY;
+            pointer.active = true;
+            pointer.lastMoveMs = performance.now();
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener(
+        "scroll",
+        () => {
+          pointer.scrollY = window.scrollY || 0;
+        },
+        { passive: true }
+      );
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          lastTime = performance.now();
+          requestAnimationFrame(renderFrame);
+        }
+      });
+
+      resize();
+      applyThemeAttributes();
+      updateReadout();
+      requestAnimationFrame(renderFrame);
+
+      return {
+        isCoronagraph() {
+          return OPTICS_MODES[modeIdx] === "coronagraph";
+        },
+        cycleOptics(onThemeChanged) {
+          modeIdx = (modeIdx + 1) % OPTICS_MODES.length;
+          try {
+            localStorage.setItem("zeya_optics_mode", OPTICS_MODES[modeIdx]);
+          } catch (_) {}
+          applyThemeAttributes();
+          morphPulse = 1.0;
+          if (onThemeChanged) onThemeChanged();
+        },
+        setTelemetry(profile72, latestObsKms) {
+          if (Array.isArray(profile72) && profile72.length === 72) {
+            let pk = 350;
+            for (let i = 0; i < 72; i++) {
+              const v = Number(profile72[i]) || 420;
+              targetProfile[i] = v;
+              if (v > pk) pk = v;
+            }
+            peakSpeed = pk;
+          }
+          if (latestObsKms !== null && latestObsKms !== undefined && !Number.isNaN(Number(latestObsKms))) {
+            obsSpeed = Number(latestObsKms);
+          }
+          morphPulse = 1.0;
+          updateReadout();
+        },
+      };
+    })();
+
+    /* =========================================================================
+       ZEYA FORECAST OBSERVATORY UI CONTROLLER
+       ========================================================================= */
     (function () {
-      const OBS_COLOR = "#1f2429";
       const state = {
         data: null,
         selectedIdx: 0,
@@ -510,6 +1417,19 @@
       };
 
       const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      function obsColor() {
+        return HelioLoom.isCoronagraph() ? "#f1f5f9" : "#1f2429";
+      }
+
+      function variantStrokeColor(vMeta) {
+        if (!HelioLoom.isCoronagraph()) return vMeta.color;
+        if (vMeta.id === "zeya_a") return "#94a3b8";
+        if (vMeta.id === "zeya_b") return "#2dd4bf";
+        if (vMeta.id === "zeya_c") return "#60a5fa";
+        if (vMeta.id === "zeya_d") return "#fb923c";
+        return vMeta.color;
+      }
 
       function parseUtc(iso) {
         return new Date(iso);
@@ -561,6 +1481,7 @@
           document.getElementById("mPeakSub").textContent = `at +${maxIdx + 1}h · ${fmtShortUtc(etaDate)}`;
           document.getElementById("mHorizons").textContent =
             `${fmtNum(primary[23], 0)} / ${fmtNum(primary[47], 0)} / ${fmtNum(primary[71], 0)}`;
+          HelioLoom.setTelemetry(primary, site.latest_observed_kms);
         } else {
           document.getElementById("mPeak").textContent = "—";
           document.getElementById("mPeakSub").textContent = "Unavailable";
@@ -578,8 +1499,8 @@
         const el = document.getElementById("legend");
         el.innerHTML = "";
         const items = [
-          { id: "observed", name: "Observed (ACE L1)", color: OBS_COLOR, dash: "" },
-          ...state.data.variants,
+          { id: "observed", name: "Observed (ACE L1)", color: obsColor(), dash: "" },
+          ...state.data.variants.map((v) => ({ ...v, color: variantStrokeColor(v) })),
         ];
         items.forEach((item) => {
           const btn = document.createElement("button");
@@ -600,13 +1521,21 @@
         const tooltip = document.getElementById("tooltip");
         tooltip.style.display = "none";
 
+        const isDark = HelioLoom.isCoronagraph();
+        const OBS_C = obsColor();
+        const gridStroke = isDark ? "rgba(148, 163, 184, 0.14)" : "#eceae3";
+        const axisText = isDark ? "#8b9ab0" : "#7c848f";
+        const axisEmph = isDark ? "#f1f5f9" : "#191c20";
+        const baseStroke = isDark ? "rgba(148, 163, 184, 0.28)" : "#d3cfc6";
+        const washFill = isDark ? "rgba(30, 46, 74, 0.26)" : "#faf9f5";
+
         const W = 960, H = 390;
         const pad = { top: 26, right: 64, bottom: 42, left: 54 };
         const plotW = W - pad.left - pad.right;
         const plotH = H - pad.top - pad.bottom;
 
         // Build unified hourly grid: index 0..36 = t0-36h..t0 (37 pts), index 37..108 = t0+1h..t0+72h (72 pts)
-        const totalHours = 109; // offsets -36 .. +72
+        const totalHours = 109;
         const t0Ms = parseUtc(cycle.t0_iso).getTime();
         const obsAll = new Array(totalHours).fill(null);
         (cycle.observed_pre || []).forEach((v, i) => { if (i < 37) obsAll[i] = v; });
@@ -638,51 +1567,47 @@
 
         svg.innerHTML = "";
 
-        // Subtle forecast background wash
         const xIssue = xAt(36);
         svg.appendChild(mk("rect", {
           x: xIssue, y: pad.top, width: pad.left + plotW - xIssue, height: plotH,
-          fill: "#faf9f5", opacity: "0.65"
+          fill: washFill, opacity: isDark ? "0.9" : "0.65"
         }));
 
-        // Horizontal grid lines (every 100 km/s, or 50 if narrow)
         const stepY = (yMax - yMin) <= 250 ? 50 : 100;
         const regimeLabels = { 400: "Slow", 500: "Moderate", 600: "Fast" };
         for (let v = Math.ceil(yMin / stepY) * stepY; v <= yMax; v += stepY) {
           const y = yAt(v);
           svg.appendChild(mk("line", {
             x1: pad.left, x2: pad.left + plotW, y1: y, y2: y,
-            stroke: "#eceae3", "stroke-width": 1
+            stroke: gridStroke, "stroke-width": 1
           }));
           svg.appendChild(mk("text", {
             x: pad.left - 10, y: y + 4, "text-anchor": "end",
-            fill: "#7c848f", "font-size": 11.5, "font-family": "JetBrains Mono, monospace"
+            fill: axisText, "font-size": 11.5, "font-family": "JetBrains Mono, monospace"
           }, String(v)));
           if (regimeLabels[v]) {
             svg.appendChild(mk("text", {
               x: pad.left + plotW + 8, y: y + 3.5, "text-anchor": "start",
-              fill: "#9aa1aa", "font-size": 10.5, "font-family": "Inter, sans-serif"
+              fill: axisText, "font-size": 10.5, "font-family": "Inter, sans-serif"
             }, regimeLabels[v]));
           }
         }
 
-        // Y-axis unit label
         svg.appendChild(mk("text", {
           x: pad.left - 10, y: pad.top - 10, "text-anchor": "end",
-          fill: "#848c96", "font-size": 11, "font-family": "Inter, sans-serif"
+          fill: axisText, "font-size": 11, "font-family": "Inter, sans-serif"
         }, "km/s"));
 
-        // X-axis ticks every 12 hours
         for (let idx = 0; idx < totalHours; idx += 12) {
           const x = xAt(idx);
           const d = new Date(t0Ms + (idx - 36) * 3600000);
           svg.appendChild(mk("line", {
             x1: x, x2: x, y1: pad.top + plotH, y2: pad.top + plotH + 5,
-            stroke: "#c9c5bc", "stroke-width": 1
+            stroke: baseStroke, "stroke-width": 1
           }));
           svg.appendChild(mk("text", {
             x, y: pad.top + plotH + 20, "text-anchor": "middle",
-            fill: idx === 36 ? "#191c20" : "#7c848f",
+            fill: idx === 36 ? axisEmph : axisText,
             "font-weight": idx === 36 ? "600" : "400",
             "font-size": 11, "font-family": "JetBrains Mono, monospace"
           }, fmtAxisDay(d)));
@@ -690,28 +1615,26 @@
           if (offset === 24 || offset === 48 || offset === 72) {
             svg.appendChild(mk("text", {
               x, y: pad.top + plotH + 34, "text-anchor": "middle",
-              fill: "#9aa1aa", "font-size": 10, "font-family": "Inter, sans-serif"
+              fill: axisText, "font-size": 10, "font-family": "Inter, sans-serif"
             }, `+${offset}h`));
           }
         }
 
-        // Bottom axis baseline
         svg.appendChild(mk("line", {
           x1: pad.left, x2: pad.left + plotW, y1: pad.top + plotH, y2: pad.top + plotH,
-          stroke: "#d3cfc6", "stroke-width": 1
+          stroke: baseStroke, "stroke-width": 1
         }));
 
-        // Issue-time vertical divider
         svg.appendChild(mk("line", {
           x1: xIssue, x2: xIssue, y1: pad.top, y2: pad.top + plotH,
-          stroke: "#9da4ae", "stroke-width": 1, "stroke-dasharray": "3 3"
+          stroke: isDark ? "rgba(148, 163, 184, 0.45)" : "#9da4ae",
+          "stroke-width": 1, "stroke-dasharray": "3 3"
         }));
         svg.appendChild(mk("text", {
           x: xIssue + 6, y: pad.top + 12,
-          fill: "#5a626d", "font-size": 11, "font-family": "Inter, sans-serif"
+          fill: isDark ? "#a5b4c8" : "#5a626d", "font-size": 11, "font-family": "Inter, sans-serif"
         }, `Issued ${fmtShortUtc(parseUtc(cycle.t0_iso))}`));
 
-        // Helper to draw polyline with NaN gaps + crisp dot for isolated single observations
         function drawSeries(values, startOffsetIdx, color, strokeWidth, dash, showIsolatedDots = false) {
           let pathD = "";
           let penDown = false;
@@ -740,37 +1663,39 @@
           svg.appendChild(mk("path", attrs));
         }
 
-        // Forecast curves
         state.data.variants.forEach((vMeta) => {
           if (!state.visible[vMeta.id]) return;
           const arr = cycle.forecasts[vMeta.id];
           if (!arr) return;
           const sw = vMeta.id === "zeya_c" ? 2.4 : (vMeta.id === "zeya_a" ? 1.7 : 2.0);
-          drawSeries(arr, 37, vMeta.color, sw, vMeta.dash, false);
+          drawSeries(arr, 37, variantStrokeColor(vMeta), sw, vMeta.dash, false);
         });
 
-        // Observed curve drawn on top for visual clarity
         if (state.visible.observed) {
-          drawSeries(obsAll, 0, OBS_COLOR, 2.2, "", true);
+          drawSeries(obsAll, 0, OBS_C, 2.2, "", true);
         }
 
-        // Hover crosshair group
         const hoverG = mk("g", { style: "display:none" });
         const hoverLine = mk("line", {
           x1: 0, x2: 0, y1: pad.top, y2: pad.top + plotH,
-          stroke: "#191c20", "stroke-width": 1, opacity: "0.3"
+          stroke: axisEmph, "stroke-width": 1, opacity: "0.32"
         });
         hoverG.appendChild(hoverLine);
         const hoverDots = {};
         ["observed", ...state.data.variants.map((v) => v.id)].forEach((id) => {
-          const color = id === "observed" ? OBS_COLOR : state.data.variants.find((v) => v.id === id).color;
-          const dot = mk("circle", { r: 3.8, fill: "#ffffff", stroke: color, "stroke-width": 2, style: "display:none" });
+          const color = id === "observed" ? OBS_C : variantStrokeColor(state.data.variants.find((v) => v.id === id));
+          const dot = mk("circle", {
+            r: 3.8,
+            fill: isDark ? "#0b111d" : "#ffffff",
+            stroke: color,
+            "stroke-width": 2,
+            style: "display:none"
+          });
           hoverG.appendChild(dot);
           hoverDots[id] = dot;
         });
         svg.appendChild(hoverG);
 
-        // Transparent interaction overlay
         const overlay = mk("rect", {
           x: pad.left, y: pad.top, width: plotW, height: plotH,
           fill: "transparent", style: "cursor:crosshair"
@@ -795,7 +1720,7 @@
             hoverDots.observed.setAttribute("cx", x);
             hoverDots.observed.setAttribute("cy", yAt(obsVal));
             hoverDots.observed.style.display = "block";
-            rows.push({ name: "Observed", color: OBS_COLOR, val: obsVal });
+            rows.push({ name: "Observed", color: OBS_C, val: obsVal });
           } else {
             hoverDots.observed.style.display = "none";
           }
@@ -807,7 +1732,7 @@
               hoverDots[vMeta.id].setAttribute("cx", x);
               hoverDots[vMeta.id].setAttribute("cy", yAt(val));
               hoverDots[vMeta.id].style.display = "block";
-              rows.push({ name: vMeta.name, color: vMeta.color, val });
+              rows.push({ name: vMeta.name, color: variantStrokeColor(vMeta), val });
             } else {
               hoverDots[vMeta.id].style.display = "none";
             }
@@ -825,7 +1750,7 @@
             rows.map((r) => {
               let errTag = "";
               if (r.name !== "Observed" && actualAtHour !== null && actualAtHour !== undefined) {
-                errTag = ` <span style="color:#848c96;font-weight:400">(${fmtSigned(r.val - actualAtHour, 1)})</span>`;
+                errTag = ` <span style="color:var(--ink-muted);font-weight:400">(${fmtSigned(r.val - actualAtHour, 1)})</span>`;
               }
               return (
                 `<div class="tooltip-row">` +
@@ -881,12 +1806,13 @@
             ? (iv.rmse === minRmse ? `<strong>${fmtNum(iv.rmse, 1)}</strong>` : fmtNum(iv.rmse, 1))
             : "—";
           const biasTxt = iv && iv.bias !== null ? fmtSigned(iv.bias, 1) : "—";
+          const dotColor = variantStrokeColor(vMeta);
 
           const tr = document.createElement("tr");
           tr.innerHTML = `
             <td>
               <div class="variant-cell">
-                <span class="variant-dot" style="background:${vMeta.color}"></span>
+                <span class="variant-dot" style="background:${dotColor}"></span>
                 <div>
                   <span class="variant-name">${vMeta.name}</span>
                   <span class="variant-desc">${vMeta.short}</span>
@@ -897,7 +1823,7 @@
             <td class="num mono">${arr ? fmtNum(arr[23], 1) : "—"}</td>
             <td class="num mono">${arr ? fmtNum(arr[47], 1) : "—"}</td>
             <td class="num mono">${arr ? fmtNum(arr[71], 1) : "—"}</td>
-            <td class="num mono">${peak !== null ? `${fmtNum(peak, 1)} <span style="color:#848c96;font-size:11.5px">(+${peakH}h)</span>` : "—"}</td>
+            <td class="num mono">${peak !== null ? `${fmtNum(peak, 1)} <span style="color:var(--ink-muted);font-size:11.5px">(+${peakH}h)</span>` : "—"}</td>
             <td class="num mono">${rmseTxt}</td>
             <td class="num mono">${biasTxt}</td>
             <td class="num"><span class="status-tag${stClass}">${stLabel}</span></td>
@@ -927,7 +1853,7 @@
               <tr>
                 <td>
                   <div class="variant-cell">
-                    <span class="variant-dot" style="background:${v.color}"></span>
+                    <span class="variant-dot" style="background:${variantStrokeColor(v)}"></span>
                     <span class="variant-name">${v.name}</span>
                   </div>
                 </td>
@@ -947,22 +1873,24 @@
             <h3 style="margin:0;font-family:var(--serif);font-weight:500;font-size:17px;">Interim Arrived-Hours RMSE</h3>
             <span class="section-note">Partial horizon · ${il.n_cells} matched cells across ${il.n_distinct_hours} official ACE hours (${il.n_cycles_with_obs} cycles) · not official 72h score</span>
           </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Variant</th>
-                  <th class="num">Cells</th>
-                  <th class="num">Overall RMSE</th>
-                  <th class="num">1–24h${bc.h1_24 ? ` (${bc.h1_24})` : ""}</th>
-                  <th class="num">25–48h${bc.h25_48 ? ` (${bc.h25_48})` : ""}</th>
-                  <th class="num">49–72h${bc.h49_72 ? ` (${bc.h49_72})` : ""}</th>
-                  <th class="num">MAE</th>
-                  <th class="num">Bias</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
+          <div class="glass-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Variant</th>
+                    <th class="num">Cells</th>
+                    <th class="num">Overall RMSE</th>
+                    <th class="num">1–24h${bc.h1_24 ? ` (${bc.h1_24})` : ""}</th>
+                    <th class="num">25–48h${bc.h25_48 ? ` (${bc.h25_48})` : ""}</th>
+                    <th class="num">49–72h${bc.h49_72 ? ` (${bc.h49_72})` : ""}</th>
+                    <th class="num">MAE</th>
+                    <th class="num">Bias</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
           </div>
         `;
       }
@@ -995,7 +1923,7 @@
               <tr>
                 <td>
                   <div class="variant-cell">
-                    <span class="variant-dot" style="background:${v.color}"></span>
+                    <span class="variant-dot" style="background:${variantStrokeColor(v)}"></span>
                     <span class="variant-name">${v.name}</span>
                   </div>
                 </td>
@@ -1026,28 +1954,31 @@
         }
 
         block.innerHTML = `
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Variant</th>
-                  <th class="num">Cycles</th>
-                  <th class="num">Cells</th>
-                  <th class="num">RMSE (km/s)</th>
-                  <th class="num">Day-3 RMSE</th>
-                  <th class="num">MAE</th>
-                  <th class="num">Bias</th>
-                  <th class="num">Corr (r)</th>
-                </tr>
-              </thead>
-              <tbody>${rowsHtml}</tbody>
-            </table>
+          <div class="glass-panel">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Variant</th>
+                    <th class="num">Cycles</th>
+                    <th class="num">Cells</th>
+                    <th class="num">RMSE (km/s)</th>
+                    <th class="num">Day-3 RMSE</th>
+                    <th class="num">MAE</th>
+                    <th class="num">Bias</th>
+                    <th class="num">Corr (r)</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
           </div>
           ${cmpHtml}
         `;
       }
 
       function renderAll() {
+        if (!state.data || !state.data.cycles.length) return;
         const cycle = state.data.cycles[state.selectedIdx];
         if (!cycle) return;
         renderSummary(cycle);
@@ -1059,6 +1990,10 @@
         document.getElementById("updatedFoot").textContent =
           `Updated ${fmtShortUtc(parseUtc(state.data.site.updated_utc))}`;
       }
+
+      document.getElementById("opticsBtn").addEventListener("click", () => {
+        HelioLoom.cycleOptics(() => renderAll());
+      });
 
       async function init() {
         try {
