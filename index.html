@@ -865,7 +865,7 @@
         const rmses = state.data.variants
           .map((v) => (interim.by_variant && interim.by_variant[v.id] ? interim.by_variant[v.id].rmse : null))
           .filter((x) => x !== null && x !== undefined);
-        const bestRmse = rmses.length ? Math.min(...rmses) : null;
+        const minRmse = rmses.length ? Math.min(...rmses) : null;
 
         const tbody = document.getElementById("forecastTableBody");
         tbody.innerHTML = "";
@@ -878,7 +878,7 @@
           const stLabel = st === "nominal" ? "Nominal" : (st === "fallback" ? "Fallback" : "Unavailable");
           const iv = interim.by_variant ? interim.by_variant[vMeta.id] : null;
           const rmseTxt = iv && iv.rmse !== null
-            ? (iv.rmse === bestRmse ? `<strong>${fmtNum(iv.rmse, 1)}</strong>` : fmtNum(iv.rmse, 1))
+            ? (iv.rmse === minRmse ? `<strong>${fmtNum(iv.rmse, 1)}</strong>` : fmtNum(iv.rmse, 1))
             : "—";
           const biasTxt = iv && iv.bias !== null ? fmtSigned(iv.bias, 1) : "—";
 
@@ -916,13 +916,13 @@
         const rmses = state.data.variants
           .map((v) => (il.by_variant && il.by_variant[v.id] ? il.by_variant[v.id].rmse : null))
           .filter((x) => x !== null && x !== undefined);
-        const bestRmse = rmses.length ? Math.min(...rmses) : null;
+        const minRmse = rmses.length ? Math.min(...rmses) : null;
 
         const rowsHtml = state.data.variants
           .filter((v) => il.by_variant && il.by_variant[v.id])
           .map((v) => {
             const s = il.by_variant[v.id];
-            const rmseStr = s.rmse === bestRmse ? `<strong>${fmtNum(s.rmse, 2)}</strong>` : fmtNum(s.rmse, 2);
+            const rmseStr = s.rmse === minRmse ? `<strong>${fmtNum(s.rmse, 2)}</strong>` : fmtNum(s.rmse, 2);
             return `
               <tr>
                 <td>
@@ -976,8 +976,8 @@
           note.textContent = "Awaiting first full 72-hour verification window";
           block.innerHTML =
             `<div class="quiet-note">` +
-            `Every cycle is sealed before its first forecast hour (+1h). Matched accuracy metrics ` +
-            `(overall score, Day-3 score, RMSE, and bias on identical observed hours) will appear automatically ` +
+            `Every cycle is sealed before its first forecast hour (+1h). Completed-window verification metrics ` +
+            `(72-hour RMSE, Day-3 RMSE, MAE, bias, and correlation r on identical observed hours) will appear automatically ` +
             `once official ACE 1-hour observations cover the first complete 72-hour horizon (expected December 8, 2026).` +
             `</div>`;
           return;
@@ -1001,10 +1001,11 @@
                 </td>
                 <td class="num mono">${s.n_origins}</td>
                 <td class="num mono">${s.n_valid_cells}</td>
-                <td class="num mono"><strong>${fmtNum(s.S_final, 2)}</strong></td>
-                <td class="num mono">${fmtNum(s.S_49_72, 2)}</td>
-                <td class="num mono">${fmtNum(s.RMSE, 2)}</td>
+                <td class="num mono"><strong>${fmtNum(s.RMSE, 2)}</strong></td>
+                <td class="num mono">${fmtNum(s.RMSE_49_72h, 2)}</td>
+                <td class="num mono">${fmtNum(s.MAE, 2)}</td>
                 <td class="num mono">${fmtSigned(s.Bias, 2)}</td>
+                <td class="num mono">${s.Pearson_r !== null && s.Pearson_r !== undefined ? fmtNum(s.Pearson_r, 3) : "—"}</td>
               </tr>`;
           }).join("");
 
@@ -1013,11 +1014,11 @@
           const dc = ver.comparisons.zeya_d_minus_zeya_c;
           const ca = ver.comparisons.zeya_c_minus_zeya_a;
           const parts = [];
-          if (dc.delta_S_final !== null) {
-            parts.push(`<span><strong>Zeya-D vs. Zeya-C:</strong> Δ Overall ${fmtSigned(dc.delta_S_final, 2)}, Δ Day-3 ${fmtSigned(dc.delta_S_49_72, 2)}</span>`);
+          if (dc.delta_RMSE !== null) {
+            parts.push(`<span><strong>Zeya-D vs. Zeya-C:</strong> Δ RMSE ${fmtSigned(dc.delta_RMSE, 2)} km/s, Δ Day-3 RMSE ${fmtSigned(dc.delta_RMSE_49_72h, 2)} km/s</span>`);
           }
-          if (ca && ca.delta_S_final !== null) {
-            parts.push(`<span><strong>Zeya-C vs. Zeya-A:</strong> Δ Overall ${fmtSigned(ca.delta_S_final, 2)} (${fmtSigned(ca.pct_gain_S_final, 2)}% gain), Δ Day-3 ${fmtSigned(ca.delta_S_49_72, 2)}</span>`);
+          if (ca && ca.delta_RMSE !== null) {
+            parts.push(`<span><strong>Zeya-C vs. Zeya-A:</strong> Δ RMSE ${fmtSigned(ca.delta_RMSE, 2)} km/s, Δ Day-3 RMSE ${fmtSigned(ca.delta_RMSE_49_72h, 2)} km/s</span>`);
           }
           if (parts.length) {
             cmpHtml = `<div class="comparison-line">${parts.join("")}</div>`;
@@ -1032,10 +1033,11 @@
                   <th>Variant</th>
                   <th class="num">Cycles</th>
                   <th class="num">Cells</th>
-                  <th class="num">Overall Score</th>
-                  <th class="num">Day-3 Score</th>
                   <th class="num">RMSE (km/s)</th>
+                  <th class="num">Day-3 RMSE</th>
+                  <th class="num">MAE</th>
                   <th class="num">Bias</th>
+                  <th class="num">Corr (r)</th>
                 </tr>
               </thead>
               <tbody>${rowsHtml}</tbody>
