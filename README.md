@@ -2,8 +2,8 @@
 
 Live 72-hour solar wind speed forecasts updated every 6 hours UTC (`00:00`, `06:00`, `12:00`, `18:00` UTC).
 
-- Five prospective forecasting variants (`Zeya-A` through `Zeya-E`), sealed prior to each 72-hour forecast window.
-- Data courtesy of NOAA/SWPC (ACE SWEPAM & MAG), NASA/SDO and the AIA science team, and SIDC/Royal Observatory of Belgium.
+- Six prospective forecasting variants (`Zeya-A` through `Zeya-F`), sealed prior to each 72-hour forecast window.
+- Data courtesy of NOAA/SWPC (ACE SWEPAM, MAG & GOES XRS), NASA/SDO and the AIA science team, SOHO/LASCO, and SIDC/Royal Observatory of Belgium (including CACTus).
 - Matched prospective verification computed automatically once official ACE 1-hour observations complete each 72-hour horizon.
 
 ## Notice & Copyright

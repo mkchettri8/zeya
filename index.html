@@ -654,7 +654,7 @@
     </section>
 
     <footer>
-      <span>Data courtesy of NOAA/SWPC (ACE), NASA/SDO &amp; AIA science team, and SIDC/ROB. Forecasts are sealed prior to validity. Research &amp; informational use only.</span>
+      <span>Data courtesy of NOAA/SWPC (ACE &amp; GOES), NASA/SDO &amp; AIA science team, SOHO/LASCO, and SIDC/ROB (including CACTus). Forecasts are sealed prior to validity. Research &amp; informational use only.</span>
       <span id="updatedFoot"></span>
       <span style="flex-basis:100%;margin-top:2px;">&copy; 2026 Mani K Chettri. All rights reserved.</span>
     </footer>
@@ -1418,7 +1418,7 @@
       const state = {
         data: null,
         selectedIdx: 0,
-        visible: { observed: true, zeya_a: true, zeya_b: true, zeya_c: true, zeya_d: true, zeya_e: true },
+        visible: { observed: true, zeya_a: true, zeya_b: true, zeya_c: true, zeya_d: true, zeya_e: true, zeya_f: true },
       };
 
       const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1434,6 +1434,7 @@
         if (vMeta.id === "zeya_c") return "#60a5fa";
         if (vMeta.id === "zeya_d") return "#fb923c";
         if (vMeta.id === "zeya_e") return "#c084fc";
+        if (vMeta.id === "zeya_f") return "#f472b6";
         return vMeta.color;
       }
 
@@ -1477,12 +1478,13 @@
           mObsSub.textContent = "Awaiting L1 telemetry";
         }
 
+        const hasF = Array.isArray(cycle.forecasts.zeya_f) && cycle.forecasts.zeya_f.length === 72;
         const hasE = Array.isArray(cycle.forecasts.zeya_e) && cycle.forecasts.zeya_e.length === 72;
-        const heroName = hasE ? "Zeya-E" : (cycle.forecasts.zeya_c ? "Zeya-C" : "Zeya-A");
+        const heroName = hasF ? "Zeya-F" : (hasE ? "Zeya-E" : (cycle.forecasts.zeya_c ? "Zeya-C" : "Zeya-A"));
         document.getElementById("mPeakLabel").textContent = `72h Peak (${heroName})`;
         document.getElementById("mHorizonsLabel").textContent = `${heroName} · 24h / 48h / 72h`;
 
-        const primary = (hasE ? cycle.forecasts.zeya_e : null) || cycle.forecasts.zeya_c || cycle.forecasts.zeya_a;
+        const primary = (hasF ? cycle.forecasts.zeya_f : null) || (hasE ? cycle.forecasts.zeya_e : null) || cycle.forecasts.zeya_c || cycle.forecasts.zeya_a;
         const t0Date = parseUtc(cycle.t0_iso);
         if (primary && primary.length === 72) {
           let maxVal = -Infinity, maxIdx = 0;
@@ -1678,7 +1680,7 @@
           if (!state.visible[vMeta.id]) return;
           const arr = cycle.forecasts[vMeta.id];
           if (!arr) return;
-          const sw = (vMeta.id === "zeya_e" || vMeta.id === "zeya_c") ? 2.4 : (vMeta.id === "zeya_a" ? 1.7 : 2.0);
+          const sw = (vMeta.id === "zeya_f" || vMeta.id === "zeya_e" || vMeta.id === "zeya_c") ? 2.4 : (vMeta.id === "zeya_a" ? 1.7 : 2.0);
           drawSeries(arr, 37, variantStrokeColor(vMeta), sw, vMeta.dash, false);
         });
 
