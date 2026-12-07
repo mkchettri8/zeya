@@ -589,12 +589,12 @@
         <div class="metric-sub" id="mObsSub">Awaiting telemetry</div>
       </div>
       <div>
-        <div class="metric-label">72h Peak (Zeya-C)</div>
+        <div class="metric-label" id="mPeakLabel">72h Peak (Zeya-E)</div>
         <div class="metric-value" id="mPeak">—</div>
         <div class="metric-sub" id="mPeakSub">—</div>
       </div>
       <div>
-        <div class="metric-label">Zeya-C · 24h / 48h / 72h</div>
+        <div class="metric-label" id="mHorizonsLabel">Zeya-E · 24h / 48h / 72h</div>
         <div class="metric-value" id="mHorizons" style="font-size:21px; padding-top:4px;">—</div>
         <div class="metric-sub" id="mHorizonsSub">km/s at lead</div>
       </div>
@@ -1418,7 +1418,7 @@
       const state = {
         data: null,
         selectedIdx: 0,
-        visible: { observed: true, zeya_a: true, zeya_b: true, zeya_c: true, zeya_d: true },
+        visible: { observed: true, zeya_a: true, zeya_b: true, zeya_c: true, zeya_d: true, zeya_e: true },
       };
 
       const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -1433,6 +1433,7 @@
         if (vMeta.id === "zeya_b") return "#2dd4bf";
         if (vMeta.id === "zeya_c") return "#60a5fa";
         if (vMeta.id === "zeya_d") return "#fb923c";
+        if (vMeta.id === "zeya_e") return "#c084fc";
         return vMeta.color;
       }
 
@@ -1476,7 +1477,12 @@
           mObsSub.textContent = "Awaiting L1 telemetry";
         }
 
-        const primary = cycle.forecasts.zeya_c || cycle.forecasts.zeya_a;
+        const hasE = Array.isArray(cycle.forecasts.zeya_e) && cycle.forecasts.zeya_e.length === 72;
+        const heroName = hasE ? "Zeya-E" : (cycle.forecasts.zeya_c ? "Zeya-C" : "Zeya-A");
+        document.getElementById("mPeakLabel").textContent = `72h Peak (${heroName})`;
+        document.getElementById("mHorizonsLabel").textContent = `${heroName} · 24h / 48h / 72h`;
+
+        const primary = (hasE ? cycle.forecasts.zeya_e : null) || cycle.forecasts.zeya_c || cycle.forecasts.zeya_a;
         const t0Date = parseUtc(cycle.t0_iso);
         if (primary && primary.length === 72) {
           let maxVal = -Infinity, maxIdx = 0;
@@ -1672,7 +1678,7 @@
           if (!state.visible[vMeta.id]) return;
           const arr = cycle.forecasts[vMeta.id];
           if (!arr) return;
-          const sw = vMeta.id === "zeya_c" ? 2.4 : (vMeta.id === "zeya_a" ? 1.7 : 2.0);
+          const sw = (vMeta.id === "zeya_e" || vMeta.id === "zeya_c") ? 2.4 : (vMeta.id === "zeya_a" ? 1.7 : 2.0);
           drawSeries(arr, 37, variantStrokeColor(vMeta), sw, vMeta.dash, false);
         });
 
@@ -1805,7 +1811,9 @@
           const peak = arr ? Math.max(...arr) : null;
           const peakH = arr ? arr.indexOf(peak) + 1 : null;
           const stClass = st === "nominal" ? "" : (st === "fallback" ? " is-fallback" : " is-missing");
-          const stLabel = st === "nominal" ? "Nominal" : (st === "fallback" ? "Fallback" : "Unavailable");
+          const stLabel = st === "nominal"
+            ? "Nominal"
+            : (st === "fallback" ? "Fallback" : (st === "pre_enroll" ? "Enrolled Dec 7" : "Unavailable"));
           const iv = interim.by_variant ? interim.by_variant[vMeta.id] : null;
           const rmseTxt = iv && iv.rmse !== null
             ? (iv.rmse === minRmse ? `<strong>${fmtNum(iv.rmse, 1)}</strong>` : fmtNum(iv.rmse, 1))
