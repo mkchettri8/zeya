@@ -518,6 +518,66 @@
       border-top-width: 2px;
     }
 
+    .legend-swatch.is-band {
+      width: 15px;
+      height: 9px;
+      border-top: none;
+      border-radius: 3px;
+      background: currentColor;
+      opacity: 0.34;
+      border: 1px solid currentColor;
+    }
+
+    /* Calm Outlook / Storm Watch Strip */
+    .outlook-alert {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 9px;
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--ok);
+      background: var(--panel-tint);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      box-shadow: var(--shadow-glass);
+    }
+
+    .outlook-alert.is-mod { border-left-color: var(--accent); }
+    .outlook-alert.is-fast { border-left-color: var(--warn); }
+
+    .outlook-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+      flex-shrink: 0;
+    }
+
+    .outlook-alert.is-mod .outlook-dot { background: var(--accent); }
+    .outlook-alert.is-fast .outlook-dot { background: var(--warn); }
+
+    .outlook-title {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .outlook-text {
+      color: var(--ink-secondary);
+    }
+
+    .tooltip-spread {
+      margin-top: 5px;
+      padding-top: 5px;
+      border-top: 1px solid var(--rule-soft);
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--ink-secondary);
+    }
+
     /* Chart Container */
     .chart-frame {
       position: relative;
@@ -977,25 +1037,25 @@
       <div class="brand">
         <div class="brand-eyebrow">
           <span class="pulse-beacon"></span>
-          <span id="helioReadout">L1 HELIOSPHERIC FIELD · 0.99 AU</span>
+          <span id="helioReadout">LIVE · UPDATED EVERY 6 HOURS UTC</span>
         </div>
         <h1>Zeya</h1>
-        <p>72-Hour Solar Wind Observatory — Seven Models, Sealed Live Every 6 Hours</p>
+        <p>72-Hour Solar Wind Forecast</p>
       </div>
       <div class="header-controls">
         <label class="cycle-picker">
-          <span>Forecast cycle</span>
+          <span>Cycle</span>
           <select id="cycleSelect" aria-label="Select forecast cycle"></select>
         </label>
-        <button type="button" class="optics-toggle" id="opticsBtn" title="Switch heliospheric optical field mode">
+        <button type="button" class="optics-toggle" id="opticsBtn" title="Switch display theme">
           <span class="optics-glyph"></span>
-          <span id="opticsLabel">Optics: Coronagraph</span>
+          <span id="opticsLabel">Theme: Dark</span>
         </button>
       </div>
     </header>
 
     <div class="tab-bar-wrap">
-      <nav class="tab-nav" role="tablist" aria-label="Observatory views">
+      <nav class="tab-nav" role="tablist" aria-label="Zeya views">
         <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="outlook">
           Live Outlook
         </button>
@@ -1003,38 +1063,43 @@
           Accuracy &amp; Plots
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="models">
-          How Zeya Works
-          <span class="tab-badge">7 Models</span>
+          How It Works
+          <span class="tab-badge">7</span>
         </button>
         <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="archive">
-          Archive &amp; Details
+          Archive
         </button>
       </nav>
-      <span class="cadence-pill" id="cadenceNote">Sealed every 6h UTC · Official ACE L1 verification</span>
     </div>
 
     <!-- ===================================================================
          TAB 1: LIVE OUTLOOK
          =================================================================== -->
     <div id="tab-outlook" class="tab-panel is-active" role="tabpanel">
-      <div class="summary-strip" id="summaryStrip">
+      <div class="outlook-alert" id="outlookAlert" role="status" aria-live="polite">
+        <span class="outlook-dot"></span>
+        <span class="outlook-title" id="outlookTitle">Loading forecast</span>
+        <span class="outlook-text" id="outlookText"></span>
+      </div>
+
+      <div class="summary-strip" id="summaryStrip" style="margin-top:14px;">
         <div>
-          <div class="metric-label">Current Solar Wind (L1)</div>
+          <div class="metric-label">Current Speed</div>
           <div class="metric-value" id="mObs">—</div>
-          <div class="metric-sub" id="mObsSub">Awaiting telemetry</div>
+          <div class="metric-sub" id="mObsSub">Awaiting data</div>
         </div>
         <div>
-          <div class="metric-label" id="mPeakLabel">Next 72h Peak</div>
+          <div class="metric-label" id="mPeakLabel">72h Peak</div>
           <div class="metric-value" id="mPeak">—</div>
           <div class="metric-sub" id="mPeakSub">—</div>
         </div>
         <div>
-          <div class="metric-label" id="mHorizonsLabel">Day 1 / Day 2 / Day 3</div>
+          <div class="metric-label" id="mHorizonsLabel">Day 1 / 2 / 3</div>
           <div class="metric-value" id="mHorizons" style="font-size:21px; padding-top:4px;">—</div>
-          <div class="metric-sub" id="mHorizonsSub">km/s at +24h / +48h / +72h</div>
+          <div class="metric-sub" id="mHorizonsSub">km/s</div>
         </div>
         <div>
-          <div class="metric-label">Live Verification Series</div>
+          <div class="metric-label">Verified Runs</div>
           <div class="metric-value" id="mProgress">—</div>
           <div class="metric-sub" id="mProgressSub">—</div>
         </div>
@@ -1042,14 +1107,14 @@
 
       <section>
         <div class="section-head">
-          <h2>72-Hour Solar Wind Outlook</h2>
-          <span class="section-note" id="chartCaption">Observed L1 wind (−36h) and sealed 72-hour predictions</span>
+          <h2>Solar Wind Forecast</h2>
+          <span class="section-note" id="chartCaption">Last 36 hours from ACE, followed by the 72-hour forecast</span>
         </div>
         <div class="control-bar">
           <div class="legend" id="legend" style="margin-bottom:0;"></div>
           <div class="preset-group">
             <button type="button" class="mini-btn is-active" id="presetAll">All 7</button>
-            <button type="button" class="mini-btn" id="presetKey">Clean View (A · D · G)</button>
+            <button type="button" class="mini-btn" id="presetKey">Simple (A · D · G)</button>
           </div>
         </div>
         <div class="chart-frame" id="chartFrame">
@@ -1060,7 +1125,7 @@
 
       <section>
         <div class="section-head">
-          <h2>72-Hour Forecast Snapshot</h2>
+          <h2>Forecast Snapshot</h2>
           <span class="section-note" id="cycleMetaNote"></span>
         </div>
         <div class="glass-panel">
@@ -1069,13 +1134,13 @@
               <thead>
                 <tr>
                   <th>Model</th>
-                  <th class="num">Now (+1h)</th>
-                  <th class="num">Day 1 (+24h)</th>
-                  <th class="num">Day 2 (+48h)</th>
-                  <th class="num">Day 3 (+72h)</th>
-                  <th class="num">72h Peak</th>
-                  <th class="num" id="cycleErrHead">Cycle Error</th>
-                  <th class="num">Health</th>
+                  <th class="num">+1h</th>
+                  <th class="num">+24h</th>
+                  <th class="num">+48h</th>
+                  <th class="num">+72h</th>
+                  <th class="num">Peak</th>
+                  <th class="num" id="cycleErrHead">Error</th>
+                  <th class="num">Status</th>
                 </tr>
               </thead>
               <tbody id="forecastTableBody"></tbody>
@@ -1092,12 +1157,12 @@
       <section style="margin-top:20px;">
         <div class="control-bar">
           <div>
-            <h2 style="margin:0;font-family:var(--serif);font-weight:500;font-size:23px;">Real-Time Forecast Accuracy</h2>
-            <span class="section-note" id="accScopeNote">Comparing models on identical completed 3-day runs against official ACE satellite data</span>
+            <h2 style="margin:0;font-family:var(--serif);font-weight:500;font-size:23px;">Forecast Accuracy</h2>
+            <span class="section-note" id="accScopeNote">Checked against official ACE satellite data</span>
           </div>
           <div class="segmented" role="group" aria-label="Comparison window">
-            <button type="button" class="seg-btn is-active" data-scope="shared_all" id="scopeSharedBtn">All 7 Models · Shared Window</button>
-            <button type="button" class="seg-btn" data-scope="full_core" id="scopeCoreBtn">Zeya-A to D · Full Archive</button>
+            <button type="button" class="seg-btn is-active" data-scope="shared_all" id="scopeSharedBtn">All 7 Models</button>
+            <button type="button" class="seg-btn" data-scope="full_core" id="scopeCoreBtn">Zeya-A to D (Full)</button>
           </div>
         </div>
 
@@ -1105,8 +1170,8 @@
 
         <div class="glass-panel" style="padding-top:14px;padding-bottom:14px;">
           <div class="section-head" style="margin-bottom:4px;">
-            <h2 style="font-size:18px;">Typical Forecast Error (Lower is Better)</h2>
-            <span class="section-note">72-hour typical error in km/s · every model tested on the exact same hours</span>
+            <h2 style="font-size:18px;">Typical Error by Model</h2>
+            <span class="section-note">72-hour RMSE in km/s · lower is better</span>
           </div>
           <div class="score-bars" id="accuracyBars"></div>
         </div>
@@ -1114,66 +1179,65 @@
 
       <section>
         <div class="section-head">
-          <h2>Error by Forecast Horizon (+1h to +72h)</h2>
-          <span class="section-note" id="horizonNote">How typical speed error changes from Day 1 to Day 3 (6-hour lead bins)</span>
+          <h2>Error by Forecast Day (+1h to +72h)</h2>
+          <span class="section-note" id="horizonNote">Typical error in 6-hour steps across Day 1, Day 2, and Day 3</span>
         </div>
         <div class="legend" id="horizonLegend"></div>
         <div class="chart-frame" id="horizonFrame">
-          <svg id="horizonSvg" class="chart-svg" viewBox="0 0 960 355" role="img" aria-label="Forecast error by lead horizon chart"></svg>
+          <svg id="horizonSvg" class="chart-svg" viewBox="0 0 960 355" role="img" aria-label="Forecast error by forecast day chart"></svg>
           <div class="tooltip" id="horizonTooltip"></div>
         </div>
       </section>
 
       <section>
         <div class="section-head">
-          <h2>Accuracy Over Time — Cycle by Cycle</h2>
-          <span class="section-note" id="timelineNote">Typical error on each forecast cycle (shaded bars show actual peak solar-wind speed)</span>
+          <h2>Error Over Time</h2>
+          <span class="section-note" id="timelineNote">Typical error per forecast cycle (shaded bars show actual peak wind speed)</span>
         </div>
         <div class="control-bar">
           <div class="legend" id="timelineLegend" style="margin-bottom:0;"></div>
           <div class="segmented" role="group" aria-label="Timeline metric">
-            <button type="button" class="seg-btn is-active" data-tmetric="rmse" id="tMetricAllBtn">Overall 72h Error</button>
-            <button type="button" class="seg-btn" data-tmetric="day3_rmse" id="tMetricD3Btn">Day-3 (49–72h) Error</button>
+            <button type="button" class="seg-btn is-active" data-tmetric="rmse" id="tMetricAllBtn">Overall 72h</button>
+            <button type="button" class="seg-btn" data-tmetric="day3_rmse" id="tMetricD3Btn">Day 3 (49–72h)</button>
           </div>
         </div>
         <div class="chart-frame" id="timelineFrame">
-          <svg id="timelineSvg" class="chart-svg" viewBox="0 0 960 355" role="img" aria-label="Cycle-by-cycle error timeline chart"></svg>
+          <svg id="timelineSvg" class="chart-svg" viewBox="0 0 960 355" role="img" aria-label="Error over time chart"></svg>
           <div class="tooltip" id="timelineTooltip"></div>
         </div>
       </section>
     </div>
 
     <!-- ===================================================================
-         TAB 3: HOW ZEYA WORKS
+         TAB 3: HOW IT WORKS
          =================================================================== -->
     <div id="tab-models" class="tab-panel" role="tabpanel">
       <section style="margin-top:20px;">
         <div class="section-head">
-          <h2>From the Sun to Earth in 72 Hours</h2>
-          <span class="section-note">Plain-English guide to solar wind forecasting</span>
+          <h2>From the Sun to Earth</h2>
+          <span class="section-note">How 72-hour solar wind forecasting works</span>
         </div>
         <div class="explainer-banner">
           <p class="explainer-lead">
-            The Sun continuously blows a stream of charged particles — the <strong>solar wind</strong> — across 150 million kilometers of space.
-            It takes roughly <strong>2 to 4 days</strong> to reach Earth. By watching the Sun's outer atmosphere and tracking incoming streams at
-            the <strong>L1 sentinel point</strong> (1.5 million km upstream of Earth), Zeya forecasts hourly solar-wind speed three days ahead
-            before every 6-hour forecast window begins.
+            The Sun steadily sends out a stream of charged particles — the <strong>solar wind</strong> — that takes roughly
+            <strong>2 to 4 days</strong> to cross 150 million kilometers to Earth. Zeya watches the Sun's outer atmosphere and the
+            <strong>ACE</strong> satellite upstream of Earth to forecast hourly wind speed three days ahead, saved every 6 hours before the window starts.
           </p>
           <div class="chart-frame" style="padding:12px 10px 8px;margin-top:8px;">
-            <svg id="pipelineSvg" class="chart-svg" viewBox="0 0 960 220" role="img" aria-label="Sun to Earth solar wind forecasting pipeline"></svg>
+            <svg id="pipelineSvg" class="chart-svg" viewBox="0 0 960 220" role="img" aria-label="Sun to Earth solar wind forecast diagram"></svg>
           </div>
           <div class="speed-guide">
             <div class="speed-box">
-              <strong style="color:var(--ok);">Quiet Wind · Below 400 km/s</strong>
-              <span>Calm ambient flow from quiet solar regions. Minimal geomagnetic disturbance near Earth.</span>
+              <strong style="color:var(--ok);">Quiet · Below 400 km/s</strong>
+              <span>Calm background solar wind with little space-weather activity.</span>
             </div>
             <div class="speed-box">
-              <strong style="color:var(--accent);">Moderate Stream · 400 – 550 km/s</strong>
-              <span>Elevated wind from equatorial coronal holes rotating past the Sun–Earth line.</span>
+              <strong style="color:var(--accent);">Moderate · 400 – 550 km/s</strong>
+              <span>Faster streams arriving from coronal holes facing Earth.</span>
             </div>
             <div class="speed-box">
-              <strong style="color:var(--warn);">Fast Stream / Storm · Above 550 km/s</strong>
-              <span>High-speed coronal-hole jets or solar eruptions capable of triggering bright auroras and satellite drag.</span>
+              <strong style="color:var(--warn);">Fast · Above 550 km/s</strong>
+              <span>Strong high-speed streams or solar eruptions that can spark auroras and satellite drag.</span>
             </div>
           </div>
         </div>
@@ -1181,21 +1245,21 @@
 
       <section>
         <div class="section-head">
-          <h2>Meet the Seven Zeya Models</h2>
-          <span class="section-note">Each generation adds richer physics and solar observations — all running side by side live</span>
+          <h2>The Seven Models</h2>
+          <span class="section-note">Each model adds new solar measurements or physics — all run side by side</span>
         </div>
         <div class="model-grid" id="modelCardsGrid"></div>
       </section>
     </div>
 
     <!-- ===================================================================
-         TAB 4: ARCHIVE & DETAILS
+         TAB 4: ARCHIVE
          =================================================================== -->
     <div id="tab-archive" class="tab-panel" role="tabpanel">
       <section style="margin-top:20px;">
         <div class="section-head">
-          <h2>Completed 3-Day Verification Summary</h2>
-          <span class="section-note" id="archiveSummaryNote">Full technical metrics on identical official ACE 1-hour observations</span>
+          <h2>Verification Tables</h2>
+          <span class="section-note" id="archiveSummaryNote">Completed 3-day runs checked against official ACE hourly data</span>
         </div>
         <div id="archiveSharedBlock"></div>
         <div id="archiveFullBlock" style="margin-top:22px;"></div>
@@ -1203,20 +1267,20 @@
 
       <section>
         <div class="section-head">
-          <h2>Sealed Forecast Log</h2>
-          <span class="section-note">Click any cycle row to open its 72-hour forecast curve in Live Outlook</span>
+          <h2>Forecast Log</h2>
+          <span class="section-note">Click any row to view its 72-hour chart in Live Outlook</span>
         </div>
         <div class="glass-panel">
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Forecast Cycle (UTC)</th>
-                  <th>Sealed At</th>
-                  <th>Window Status</th>
+                  <th>Cycle (UTC)</th>
+                  <th>Saved At</th>
+                  <th>Status</th>
                   <th class="num">Observed Hours</th>
-                  <th class="num">Observed Peak</th>
-                  <th class="num">Models Sealed</th>
+                  <th class="num">Actual Peak</th>
+                  <th class="num">Models</th>
                 </tr>
               </thead>
               <tbody id="archiveLogBody"></tbody>
@@ -1227,10 +1291,8 @@
 
       <section>
         <div class="quiet-note">
-          <strong>Prospective Verification Protocol:</strong> Every 6 hours (00, 06, 12, and 18 UTC), all active Zeya models run
-          automatically in the cloud and seal their 72-hour predictions <em>before</em> the first forecast hour (+1h) arrives.
-          Accuracy metrics are computed strictly against official monthly NASA/NOAA ACE SWEPAM 1-hour nominal observations after each
-          3-day window completes — ensuring transparent, zero-hindsight evaluation.
+          Every 6 hours (00, 06, 12, and 18 UTC), all active models save their 72-hour forecasts before the first hour (+1h) begins.
+          Once a 3-day window finishes, scores are calculated strictly from official NASA/NOAA ACE hourly measurements.
         </div>
       </section>
     </div>
@@ -1318,10 +1380,10 @@
         if (label) {
           label.textContent =
             mode === "coronagraph"
-              ? "Optics: Coronagraph"
+              ? "Theme: Dark"
               : mode === "vellum"
-              ? "Optics: Vellum"
-              : "Optics: Still";
+              ? "Theme: Light"
+              : "Theme: Still";
         }
       }
 
@@ -1378,9 +1440,7 @@
       function updateReadout() {
         const el = document.getElementById("helioReadout");
         if (!el) return;
-        const vRef = Math.max(250, obsSpeed || 400);
-        const psiDeg = (Math.atan2(394.2, vRef) * 180) / Math.PI;
-        el.textContent = `L1 HELIOSPHERIC FIELD · 0.99 AU · PARKER ψ ${psiDeg.toFixed(1)}°`;
+        el.textContent = "LIVE · UPDATED EVERY 6 HOURS UTC";
       }
 
       let lastTime = performance.now();
@@ -1773,6 +1833,7 @@
         selectedIdx: 0,
         accScope: "shared_all",
         timelineMetric: "rmse",
+        showRange: true,
         visible: { observed: true, zeya_a: true, zeya_b: true, zeya_c: true, zeya_d: true, zeya_e: true, zeya_f: true, zeya_g: true },
         plotVis: { zeya_a: true, zeya_b: true, zeya_c: true, zeya_d: true, zeya_e: true, zeya_f: true, zeya_g: true },
       };
@@ -1839,9 +1900,9 @@
 
       function windRegime(speed) {
         if (speed === null || speed === undefined) return { label: "Awaiting", cls: "" };
-        if (speed >= 550) return { label: "Fast Stream", cls: "is-fast" };
+        if (speed >= 550) return { label: "Fast", cls: "is-fast" };
         if (speed >= 400) return { label: "Moderate", cls: "is-mod" };
-        return { label: "Quiet Wind", cls: "" };
+        return { label: "Quiet", cls: "" };
       }
 
       function tendencyLabel(bias) {
@@ -1878,25 +1939,100 @@
       });
 
       /* ---------------- TAB 1: LIVE OUTLOOK ---------------- */
+      function computeRangeEnvelope(cycle) {
+        const seriesList = state.data.variants
+          .map((v) => cycle.forecasts[v.id])
+          .filter((arr) => Array.isArray(arr) && arr.length === 72);
+        const lo = new Array(72).fill(null);
+        const hi = new Array(72).fill(null);
+        const med = new Array(72).fill(null);
+        if (seriesList.length < 2) return { lo, hi, med, count: seriesList.length };
+        for (let h = 0; h < 72; h++) {
+          const vals = seriesList.map((a) => a[h]).filter((v) => v !== null && v !== undefined && !Number.isNaN(v)).sort((a, b) => a - b);
+          if (!vals.length) continue;
+          lo[h] = vals[0];
+          hi[h] = vals[vals.length - 1];
+          const mid = Math.floor(vals.length / 2);
+          med[h] = vals.length % 2 ? vals[mid] : (vals[mid - 1] + vals[mid]) / 2;
+        }
+        return { lo, hi, med, count: seriesList.length };
+      }
+
+      function renderOutlookAlert(cycle) {
+        const box = document.getElementById("outlookAlert");
+        const titleEl = document.getElementById("outlookTitle");
+        const textEl = document.getElementById("outlookText");
+        if (!box) return;
+
+        box.classList.remove("is-mod", "is-fast");
+        const env = computeRangeEnvelope(cycle);
+        const t0Ms = parseUtc(cycle.t0_iso).getTime();
+
+        if (cycle.matured) {
+          const obsVals = (cycle.observed_post || []).filter((v) => v !== null && v !== undefined);
+          const obsPeak = obsVals.length ? Math.max(...obsVals) : null;
+          const obsMin = obsVals.length ? Math.min(...obsVals) : null;
+          if (obsPeak !== null && obsPeak >= 550) box.classList.add("is-fast");
+          else if (obsPeak !== null && obsPeak >= 420) box.classList.add("is-mod");
+          titleEl.textContent = "Completed 3-day cycle";
+          textEl.textContent = obsPeak !== null
+            ? `Measured ACE wind ranged from ${fmtNum(obsMin, 0)} to ${fmtNum(obsPeak, 0)} km/s across this window.`
+            : "All 72 hours have elapsed for this cycle.";
+          return;
+        }
+
+        if (!env.count) {
+          titleEl.textContent = "Forecast ready";
+          textEl.textContent = "";
+          return;
+        }
+
+        const peaksByModel = state.data.variants
+          .map((v) => cycle.forecasts[v.id])
+          .filter((a) => Array.isArray(a) && a.length === 72)
+          .map((a) => Math.max(...a));
+        const fastVotes = peaksByModel.filter((p) => p >= 550).length;
+
+        let peakMed = -Infinity, peakIdx = 0;
+        env.med.forEach((v, i) => { if (v !== null && v > peakMed) { peakMed = v; peakIdx = i; } });
+        const overallLo = Math.min(...env.lo.filter((v) => v !== null));
+        const overallHi = Math.max(...env.hi.filter((v) => v !== null));
+        const eta = fmtCompactUtc(new Date(t0Ms + (peakIdx + 1) * 3600000));
+
+        if (peakMed >= 550 || fastVotes >= Math.ceil(peaksByModel.length / 2)) {
+          box.classList.add("is-fast");
+          titleEl.textContent = "Fast wind ahead";
+          textEl.textContent = `Models point to a fast stream peaking near ${fmtNum(peakMed, 0)} km/s around ${eta} (model range ${fmtNum(env.lo[peakIdx], 0)}–${fmtNum(env.hi[peakIdx], 0)} km/s).`;
+        } else if (peakMed >= 430 || overallHi >= 480) {
+          box.classList.add("is-mod");
+          titleEl.textContent = "Moderate pickup ahead";
+          textEl.textContent = `Solar wind is expected to climb gently toward ${fmtNum(env.lo[peakIdx], 0)}–${fmtNum(env.hi[peakIdx], 0)} km/s around ${eta}.`;
+        } else {
+          titleEl.textContent = "Calm solar wind ahead";
+          textEl.textContent = `All ${env.count} models expect quiet speeds (${fmtNum(overallLo, 0)}–${fmtNum(overallHi, 0)} km/s) over the next 3 days.`;
+        }
+      }
+
       function renderSummary(cycle) {
+        renderOutlookAlert(cycle);
         const site = state.data.site;
         const mObs = document.getElementById("mObs");
         const mObsSub = document.getElementById("mObsSub");
         if (site.latest_observed_kms !== null) {
           const reg = windRegime(site.latest_observed_kms);
           mObs.innerHTML = `${fmtNum(site.latest_observed_kms, 0)}<span class="metric-unit">km/s</span>`;
-          mObsSub.innerHTML = `<span class="regime-chip ${reg.cls}">${reg.label}</span><span>${site.latest_observed_utc ? fmtCompactUtc(parseUtc(site.latest_observed_utc)) : "L1"}</span>`;
+          mObsSub.innerHTML = `<span class="regime-chip ${reg.cls}">${reg.label}</span><span>${site.latest_observed_utc ? fmtCompactUtc(parseUtc(site.latest_observed_utc)) : "ACE"}</span>`;
         } else {
           mObs.textContent = "—";
-          mObsSub.textContent = "Awaiting L1 telemetry";
+          mObsSub.textContent = "Awaiting data";
         }
 
         const hasG = Array.isArray(cycle.forecasts.zeya_g) && cycle.forecasts.zeya_g.length === 72;
         const hasF = Array.isArray(cycle.forecasts.zeya_f) && cycle.forecasts.zeya_f.length === 72;
         const hasE = Array.isArray(cycle.forecasts.zeya_e) && cycle.forecasts.zeya_e.length === 72;
         const heroName = hasG ? "Zeya-G" : (hasF ? "Zeya-F" : (hasE ? "Zeya-E" : (cycle.forecasts.zeya_c ? "Zeya-C" : "Zeya-A")));
-        document.getElementById("mPeakLabel").textContent = `Next 72h Peak (${heroName})`;
-        document.getElementById("mHorizonsLabel").textContent = `${heroName} · Day 1 / 2 / 3`;
+        document.getElementById("mPeakLabel").textContent = `72h Peak (${heroName})`;
+        document.getElementById("mHorizonsLabel").textContent = `Day 1 / 2 / 3 (${heroName})`;
 
         const primary = (hasG ? cycle.forecasts.zeya_g : null) || (hasF ? cycle.forecasts.zeya_f : null) || (hasE ? cycle.forecasts.zeya_e : null) || cycle.forecasts.zeya_c || cycle.forecasts.zeya_a;
         const t0Date = parseUtc(cycle.t0_iso);
@@ -1905,7 +2041,7 @@
           primary.forEach((v, i) => { if (v > maxVal) { maxVal = v; maxIdx = i; } });
           const etaDate = new Date(t0Date.getTime() + (maxIdx + 1) * 3600000);
           document.getElementById("mPeak").innerHTML = `${fmtNum(maxVal, 0)}<span class="metric-unit">km/s</span>`;
-          document.getElementById("mPeakSub").textContent = `Expected at +${maxIdx + 1}h (${fmtCompactUtc(etaDate)})`;
+          document.getElementById("mPeakSub").textContent = `at +${maxIdx + 1}h · ${fmtCompactUtc(etaDate)}`;
           document.getElementById("mHorizons").textContent =
             `${fmtNum(primary[23], 0)} / ${fmtNum(primary[47], 0)} / ${fmtNum(primary[71], 0)}`;
           HelioLoom.setTelemetry(primary, site.latest_observed_kms);
@@ -1915,16 +2051,16 @@
           document.getElementById("mHorizons").textContent = "—";
         }
 
-        document.getElementById("mProgress").innerHTML = `${site.matured_cycles}<span class="metric-unit">verified</span>`;
+        document.getElementById("mProgress").innerHTML = `${site.matured_cycles}<span class="metric-unit">done</span>`;
         document.getElementById("mProgressSub").textContent =
-          `${site.sealed_cycles} of ${site.target_cycles} live cycles sealed`;
+          `${site.sealed_cycles} of ${site.target_cycles} cycles saved`;
       }
 
       function renderLegend() {
         const el = document.getElementById("legend");
         el.innerHTML = "";
         const items = [
-          { id: "observed", name: "Observed (ACE L1)", color: obsColor(), dash: "" },
+          { id: "observed", name: "Measured (ACE)", color: obsColor(), dash: "" },
           ...state.data.variants.map((v) => ({ ...v, color: variantStrokeColor(v) })),
         ];
         items.forEach((item) => {
@@ -1940,6 +2076,18 @@
           });
           el.appendChild(btn);
         });
+
+        const rangeBtn = document.createElement("button");
+        rangeBtn.type = "button";
+        rangeBtn.className = "legend-item" + (state.showRange ? "" : " is-off");
+        const rangeCol = HelioLoom.isCoronagraph() ? "#56a8f5" : "#1d4e89";
+        rangeBtn.innerHTML = `<span class="legend-swatch is-band" style="color:${rangeCol}"></span><span>Model Range</span>`;
+        rangeBtn.addEventListener("click", () => {
+          state.showRange = !state.showRange;
+          renderLegend();
+          renderChart(state.data.cycles[state.selectedIdx]);
+        });
+        el.appendChild(rangeBtn);
       }
 
       function syncPresetButtons() {
@@ -1987,8 +2135,13 @@
         (cycle.observed_pre || []).forEach((v, i) => { if (i < 37) obsAll[i] = v; });
         (cycle.observed_post || []).forEach((v, i) => { if (i < 72) obsAll[37 + i] = v; });
 
+        const env = computeRangeEnvelope(cycle);
         const allVals = [];
         if (state.visible.observed) obsAll.forEach((v) => { if (v !== null) allVals.push(v); });
+        if (state.showRange && env.count >= 2) {
+          env.lo.forEach((v) => { if (v !== null) allVals.push(v); });
+          env.hi.forEach((v) => { if (v !== null) allVals.push(v); });
+        }
         state.data.variants.forEach((vMeta) => {
           if (!state.visible[vMeta.id]) return;
           const arr = cycle.forecasts[vMeta.id];
@@ -2053,7 +2206,28 @@
         }));
         svg.appendChild(mkSvg("text", {
           x: xIssue + 6, y: pad.top + 12, fill: isDark ? "#a5b4c8" : "#5a626d", "font-size": 11, "font-family": "Inter, sans-serif"
-        }, `Forecast Sealed · ${fmtShortUtc(parseUtc(cycle.t0_iso))}`));
+        }, `Forecast Start · ${fmtShortUtc(parseUtc(cycle.t0_iso))}`));
+
+        // Subtle shaded range band across all models (+1h to +72h)
+        if (state.showRange && env.count >= 2) {
+          const upperPts = [];
+          const lowerPts = [];
+          for (let h = 0; h < 72; h++) {
+            if (env.lo[h] === null || env.hi[h] === null) continue;
+            const px = xAt(37 + h).toFixed(2);
+            upperPts.push(`${px},${yAt(env.hi[h]).toFixed(2)}`);
+            lowerPts.push(`${px},${yAt(env.lo[h]).toFixed(2)}`);
+          }
+          if (upperPts.length >= 2) {
+            const bandD = `M${upperPts.join("L")}L${lowerPts.reverse().join("L")}Z`;
+            svg.appendChild(mkSvg("path", {
+              d: bandD,
+              fill: isDark ? "rgba(86, 168, 245, 0.14)" : "rgba(29, 78, 137, 0.09)",
+              stroke: isDark ? "rgba(86, 168, 245, 0.28)" : "rgba(29, 78, 137, 0.22)",
+              "stroke-width": 0.9,
+            }));
+          }
+        }
 
         function drawSeries(values, startOffsetIdx, color, strokeWidth, dash, showIsolatedDots = false) {
           let pathD = "";
@@ -2136,8 +2310,12 @@
           });
 
           if (!rows.length) { tooltip.style.display = "none"; return; }
-          const leadStr = offsetH > 0 ? `+${offsetH}h` : (offsetH === 0 ? "Seal Time" : `${offsetH}h`);
+          const leadStr = offsetH > 0 ? `+${offsetH}h` : (offsetH === 0 ? "Start" : `${offsetH}h`);
           const actualAtHour = obsAll[idx];
+          let spreadLine = "";
+          if (state.showRange && env.count >= 2 && offsetH >= 1 && offsetH <= 72 && env.lo[offsetH - 1] !== null) {
+            spreadLine = `<div class="tooltip-spread">Model range: ${fmtNum(env.lo[offsetH - 1], 0)}–${fmtNum(env.hi[offsetH - 1], 0)} km/s</div>`;
+          }
           tooltip.innerHTML =
             `<div class="tooltip-time">${fmtShortUtc(ts)} · ${leadStr}</div>` +
             rows.map((r) => {
@@ -2146,7 +2324,8 @@
                 errTag = ` <span style="color:var(--ink-muted);font-weight:400">(${fmtSigned(r.val - actualAtHour, 1)})</span>`;
               }
               return `<div class="tooltip-row"><span class="tooltip-name"><span class="tooltip-dot" style="background:${r.color}"></span>${r.name}</span><span class="tooltip-val">${fmtNum(r.val, 1)} km/s${errTag}</span></div>`;
-            }).join("");
+            }).join("") +
+            spreadLine;
           tooltip.style.display = "block";
 
           const frameRect = document.getElementById("chartFrame").getBoundingClientRect();
@@ -2167,9 +2346,9 @@
         const interim = cycle.interim || { n_hours: 0, by_variant: {} };
         const nObsH = interim.n_hours || 0;
         document.getElementById("cycleMetaNote").textContent =
-          `Issued ${fmtShortUtc(parseUtc(cycle.t0_iso))} · Sealed ${fmtShortUtc(parseUtc(cycle.issued_utc))}` +
-          (cycle.matured ? " · 3-day window complete" : (nObsH > 0 ? ` · ${nObsH}h observed so far` : " · Live ahead"));
-        document.getElementById("cycleErrHead").textContent = nObsH > 0 ? `Error (${nObsH}h)` : "Cycle Error";
+          `${fmtShortUtc(parseUtc(cycle.t0_iso))}` +
+          (cycle.matured ? " · 72h complete" : (nObsH > 0 ? ` · ${nObsH}h measured so far` : " · live forecast"));
+        document.getElementById("cycleErrHead").textContent = nObsH > 0 ? `Error (${nObsH}h)` : "Error";
 
         const rmses = state.data.variants
           .map((v) => (interim.by_variant && interim.by_variant[v.id] ? interim.by_variant[v.id].rmse : null))
@@ -2240,9 +2419,9 @@
         const sAll = analytics.shared_all || { n_cycles: 0, models: [] };
         const fCore = analytics.full_core || { n_cycles: 0, models: [] };
         document.getElementById("scopeSharedBtn").textContent =
-          `All ${sAll.models.length || 7} Models · Shared (${sAll.n_cycles} runs)`;
+          `All ${sAll.models.length || 7} Models (${sAll.n_cycles} runs)`;
         document.getElementById("scopeCoreBtn").textContent =
-          `Zeya-A to D · Full Archive (${fCore.n_cycles} runs)`;
+          `Zeya-A to D (${fCore.n_cycles} runs)`;
 
         const cohort = state.accScope === "full_core" ? fCore : sAll;
         const noteEl = document.getElementById("accScopeNote");
@@ -2250,9 +2429,9 @@
         const barsEl = document.getElementById("accuracyBars");
 
         if (!cohort || !cohort.n_cycles) {
-          noteEl.textContent = "Awaiting completed 3-day observation windows.";
+          noteEl.textContent = "Waiting for completed 3-day runs.";
           tkGrid.innerHTML = "";
-          barsEl.innerHTML = `<div class="quiet-note">Accuracy scorecards appear automatically once 72-hour forecast windows finish verifying against ACE L1 data.</div>`;
+          barsEl.innerHTML = `<div class="quiet-note">Accuracy charts appear automatically once 72-hour runs finish checking against ACE data.</div>`;
           renderHorizonChart(cohort);
           renderTimelineChart();
           return;
@@ -2260,7 +2439,7 @@
 
         const startLbl = fmtCompactUtc(parseUtc(cohort.start_utc));
         const endLbl = fmtCompactUtc(parseUtc(cohort.end_utc));
-        noteEl.textContent = `${cohort.n_cycles} completed 3-day runs (${startLbl} – ${endLbl}) · ${cohort.n_distinct_hours} official ACE hours · identical comparison across all shown models`;
+        noteEl.textContent = `Same ${cohort.n_cycles} completed 3-day runs (${startLbl} – ${endLbl}) · ${cohort.n_distinct_hours} official ACE hours`;
 
         const entries = cohort.models
           .map((id) => ({ id, meta: getVariant(id), s: cohort.by_variant[id] }))
@@ -2273,7 +2452,7 @@
 
         tkGrid.innerHTML = `
           <div class="takeaway-card">
-            <div class="takeaway-kicker">Lowest 72h Typical Error</div>
+            <div class="takeaway-kicker">Lowest Overall Error</div>
             <div class="takeaway-main">
               <span class="variant-dot" style="background:${variantStrokeColor(bestOverall.meta)}"></span>
               <span>${bestOverall.meta.name}</span>
@@ -2282,22 +2461,22 @@
             <div class="takeaway-sub">${bestOverall.meta.short}</div>
           </div>
           <div class="takeaway-card">
-            <div class="takeaway-kicker">Strongest Day-3 (49–72h)</div>
+            <div class="takeaway-kicker">Best at Day 3 (49–72h)</div>
             <div class="takeaway-main">
               <span class="variant-dot" style="background:${variantStrokeColor(bestDay3.meta)}"></span>
               <span>${bestDay3.meta.name}</span>
               <span style="font-family:var(--mono);font-size:17px;color:var(--accent);margin-left:auto;">${fmtNum(bestDay3.s.rmse_49_72h, 1)} km/s</span>
             </div>
-            <div class="takeaway-sub">Best long-range stability two to three days ahead</div>
+            <div class="takeaway-sub">Lowest error 2 to 3 days ahead</div>
           </div>
           <div class="takeaway-card">
-            <div class="takeaway-kicker">Most Balanced (Lowest Bias)</div>
+            <div class="takeaway-kicker">Closest Average</div>
             <div class="takeaway-main">
               <span class="variant-dot" style="background:${variantStrokeColor(mostBalanced.meta)}"></span>
               <span>${mostBalanced.meta.name}</span>
               <span style="font-family:var(--mono);font-size:17px;margin-left:auto;">${fmtSigned(mostBalanced.s.bias, 1)} km/s</span>
             </div>
-            <div class="takeaway-sub">Closest average speed to actual L1 satellite wind</div>
+            <div class="takeaway-sub">Smallest average fast/slow offset</div>
           </div>
         `;
 
@@ -2682,35 +2861,35 @@
         // Connector from L1 to Forecast Card
         svg.appendChild(mkSvg("line", { x1: 604, y1: 108, x2: 710, y2: 108, stroke: earthC, "stroke-width": 2, "stroke-dasharray": "4 3" }));
 
-        // 1. Sun & Corona
+        // 1. Sun
         svg.appendChild(mkSvg("circle", { cx: 82, cy: 108, r: 44, fill: isDark ? "rgba(245, 158, 11, 0.14)" : "rgba(217, 119, 54, 0.14)" }));
         svg.appendChild(mkSvg("circle", { cx: 82, cy: 108, r: 30, fill: isDark ? "rgba(245, 158, 11, 0.28)" : "rgba(217, 119, 54, 0.24)", stroke: sunStroke, "stroke-width": 2 }));
         svg.appendChild(mkSvg("text", { x: 82, y: 112, "text-anchor": "middle", fill: ink, "font-size": 13, "font-weight": "600", "font-family": "Newsreader, serif" }, "SUN"));
-        svg.appendChild(mkSvg("text", { x: 82, y: 174, "text-anchor": "middle", fill: ink, "font-size": 12.5, "font-weight": "600" }, "1. Solar Corona"));
-        svg.appendChild(mkSvg("text", { x: 82, y: 192, "text-anchor": "middle", fill: muted, "font-size": 11 }, "SDO EUV · SOHO · GOES"));
+        svg.appendChild(mkSvg("text", { x: 82, y: 174, "text-anchor": "middle", fill: ink, "font-size": 12.5, "font-weight": "600" }, "1. Sun"));
+        svg.appendChild(mkSvg("text", { x: 82, y: 192, "text-anchor": "middle", fill: muted, "font-size": 11 }, "SDO · SOHO · GOES"));
 
-        // 2. Interplanetary Journey Box
+        // 2. Travel Through Space
         svg.appendChild(mkSvg("rect", { x: 245, y: 50, width: 198, height: 116, rx: 10, fill: boxFill, stroke: lineC, "stroke-width": 1.2 }));
         svg.appendChild(mkSvg("text", { x: 344, y: 78, "text-anchor": "middle", fill: streamC, "font-size": 11, "font-family": "JetBrains Mono, monospace", "font-weight": "500" }, "150 MILLION KM"));
-        svg.appendChild(mkSvg("text", { x: 344, y: 102, "text-anchor": "middle", fill: ink, "font-size": 14, "font-weight": "600" }, "2. Space Transit"));
-        svg.appendChild(mkSvg("text", { x: 344, y: 124, "text-anchor": "middle", fill: muted, "font-size": 11.5 }, "Fast streams catch slow wind"));
-        svg.appendChild(mkSvg("text", { x: 344, y: 142, "text-anchor": "middle", fill: muted, "font-size": 11.5 }, "Transit time: ~2 to 4 days"));
+        svg.appendChild(mkSvg("text", { x: 344, y: 102, "text-anchor": "middle", fill: ink, "font-size": 14, "font-weight": "600" }, "2. Travel to Earth"));
+        svg.appendChild(mkSvg("text", { x: 344, y: 124, "text-anchor": "middle", fill: muted, "font-size": 11.5 }, "Fast wind overtakes slow wind"));
+        svg.appendChild(mkSvg("text", { x: 344, y: 142, "text-anchor": "middle", fill: muted, "font-size": 11.5 }, "Takes ~2 to 4 days"));
 
-        // 3. L1 Sentinel + Earth
+        // 3. ACE & Earth
         svg.appendChild(mkSvg("circle", { cx: 560, cy: 108, r: 9, fill: boxFill, stroke: streamC, "stroke-width": 2 }));
-        svg.appendChild(mkSvg("text", { x: 560, y: 84, "text-anchor": "middle", fill: streamC, "font-size": 11, "font-family": "JetBrains Mono, monospace", "font-weight": "600" }, "ACE L1"));
+        svg.appendChild(mkSvg("text", { x: 560, y: 84, "text-anchor": "middle", fill: streamC, "font-size": 11, "font-family": "JetBrains Mono, monospace", "font-weight": "600" }, "ACE"));
         svg.appendChild(mkSvg("circle", { cx: 618, cy: 108, r: 19, fill: isDark ? "rgba(52, 211, 153, 0.20)" : "rgba(31, 111, 69, 0.16)", stroke: earthC, "stroke-width": 2 }));
         svg.appendChild(mkSvg("text", { x: 618, y: 112, "text-anchor": "middle", fill: ink, "font-size": 10.5, "font-weight": "600" }, "Earth"));
-        svg.appendChild(mkSvg("text", { x: 588, y: 174, "text-anchor": "middle", fill: ink, "font-size": 12.5, "font-weight": "600" }, "3. L1 Measurement"));
-        svg.appendChild(mkSvg("text", { x: 588, y: 192, "text-anchor": "middle", fill: muted, "font-size": 11 }, "Hourly official ground truth"));
+        svg.appendChild(mkSvg("text", { x: 588, y: 174, "text-anchor": "middle", fill: ink, "font-size": 12.5, "font-weight": "600" }, "3. ACE Check"));
+        svg.appendChild(mkSvg("text", { x: 588, y: 192, "text-anchor": "middle", fill: muted, "font-size": 11 }, "Official hourly wind speed"));
 
-        // 4. Sealed 72h Forecast Card
+        // 4. 72h Forecast
         svg.appendChild(mkSvg("rect", { x: 710, y: 42, width: 222, height: 132, rx: 10, fill: boxFill, stroke: earthC, "stroke-width": 1.4 }));
         svg.appendChild(mkSvg("text", { x: 821, y: 70, "text-anchor": "middle", fill: earthC, "font-size": 11, "font-family": "JetBrains Mono, monospace", "font-weight": "500" }, "EVERY 6 HOURS UTC"));
-        svg.appendChild(mkSvg("text", { x: 821, y: 95, "text-anchor": "middle", fill: ink, "font-size": 15, "font-weight": "600" }, "4. Zeya 72h Forecast"));
-        svg.appendChild(mkSvg("text", { x: 821, y: 119, "text-anchor": "middle", fill: muted, "font-size": 11.5 }, "7 physics & AI models sealed"));
-        svg.appendChild(mkSvg("text", { x: 821, y: 137, "text-anchor": "middle", fill: muted, "font-size": 11.5 }, "before +1h arrives, then"));
-        svg.appendChild(mkSvg("text", { x: 821, y: 155, "text-anchor": "middle", fill: muted, "font-size": 11.5 }, "verified automatically at L1"));
+        svg.appendChild(mkSvg("text", { x: 821, y: 95, "text-anchor": "middle", fill: ink, "font-size": 15, "font-weight": "600" }, "4. Zeya Forecast"));
+        svg.appendChild(mkSvg("text", { x: 821, y: 119, "text-anchor": "middle", fill: muted, "font-size": 11.5 }, "7 models saved ahead of time"));
+        svg.appendChild(mkSvg("text", { x: 821, y: 137, "text-anchor": "middle", fill: muted, "font-size": 11.5 }, "before +1h starts, then"));
+        svg.appendChild(mkSvg("text", { x: 821, y: 155, "text-anchor": "middle", fill: muted, "font-size": 11.5 }, "scored automatically at ACE"));
       }
 
       function renderModelGuide() {
@@ -2802,19 +2981,19 @@
         if (analytics && analytics.shared_all && analytics.shared_all.n_cycles > 0) {
           const sa = analytics.shared_all;
           sharedBox.innerHTML = buildCohortTableHtml(
-            `All ${sa.models.length} Models — Shared Verified Window`,
-            `${sa.n_cycles} completed 3-day runs (${fmtCompactUtc(parseUtc(sa.start_utc))} – ${fmtCompactUtc(parseUtc(sa.end_utc))}) · ${sa.n_distinct_hours} official ACE hours · exact same hours for every model`,
+            `All ${sa.models.length} Models (Shared Window)`,
+            `Same ${sa.n_cycles} completed runs (${fmtCompactUtc(parseUtc(sa.start_utc))} – ${fmtCompactUtc(parseUtc(sa.end_utc))}) · ${sa.n_distinct_hours} ACE hours`,
             sa
           );
         } else {
-          sharedBox.innerHTML = `<div class="quiet-note">Awaiting first completed 3-day verification window.</div>`;
+          sharedBox.innerHTML = `<div class="quiet-note">Waiting for the first completed 3-day run.</div>`;
         }
 
         if (analytics && analytics.full_core && analytics.full_core.n_cycles > 0) {
           const fc = analytics.full_core;
           fullBox.innerHTML = buildCohortTableHtml(
-            "Core Models (Zeya-A to D) — Full 30-Day Record",
-            `${fc.n_cycles} completed 3-day runs (${fmtCompactUtc(parseUtc(fc.start_utc))} – ${fmtCompactUtc(parseUtc(fc.end_utc))}) · ${fc.n_distinct_hours} official ACE hours`,
+            "Zeya-A to D (Full Record)",
+            `${fc.n_cycles} completed runs (${fmtCompactUtc(parseUtc(fc.start_utc))} – ${fmtCompactUtc(parseUtc(fc.end_utc))}) · ${fc.n_distinct_hours} ACE hours`,
             fc
           );
         } else {
