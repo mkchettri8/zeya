@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-optics="coronagraph">
+<html lang="en" data-optics="vellum">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,52 +9,52 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #f9f7f1;
-      --surface: rgba(255, 255, 255, 0.78);
-      --surface-strong: rgba(255, 255, 255, 0.96);
-      --panel-tint: rgba(252, 250, 244, 0.72);
+      --paper: #f8f5ee;
+      --surface: rgba(255, 254, 250, 0.86);
+      --surface-strong: rgba(255, 255, 255, 0.98);
+      --panel-tint: rgba(253, 250, 243, 0.82);
       --ink: #171a1f;
-      --ink-secondary: #535c68;
-      --ink-muted: #78818d;
-      --rule: rgba(25, 28, 32, 0.13);
-      --rule-strong: rgba(23, 26, 31, 0.80);
-      --rule-soft: rgba(25, 28, 32, 0.07);
-      --accent: #1d4e89;
-      --accent-soft: rgba(29, 78, 137, 0.10);
+      --ink-secondary: #4e5661;
+      --ink-muted: #767f8b;
+      --rule: rgba(42, 36, 28, 0.13);
+      --rule-strong: rgba(28, 26, 23, 0.78);
+      --rule-soft: rgba(42, 36, 28, 0.07);
+      --accent: #0f6b63;
+      --accent-soft: rgba(15, 107, 99, 0.10);
       --ok: #1f6f45;
       --ok-soft: rgba(31, 111, 69, 0.12);
-      --warn: #9a5b13;
-      --warn-soft: rgba(154, 91, 19, 0.12);
-      --pill-bg: rgba(255, 255, 255, 0.80);
-      --pill-hover: rgba(255, 255, 255, 0.98);
-      --bar-track: rgba(25, 28, 32, 0.08);
-      --shadow-glass: 0 10px 34px rgba(28, 34, 44, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      --warn: #b45309;
+      --warn-soft: rgba(180, 83, 9, 0.12);
+      --pill-bg: rgba(255, 254, 250, 0.88);
+      --pill-hover: rgba(255, 255, 255, 0.99);
+      --bar-track: rgba(42, 36, 28, 0.085);
+      --shadow-glass: 0 10px 30px rgba(40, 32, 20, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       --serif: "Newsreader", Georgia, "Times New Roman", serif;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     html[data-optics="coronagraph"] {
-      --paper: #060911;
-      --surface: rgba(11, 17, 29, 0.76);
-      --surface-strong: rgba(13, 20, 34, 0.96);
-      --panel-tint: rgba(10, 15, 26, 0.68);
-      --ink: #eef2f7;
-      --ink-secondary: #9aa7b8;
-      --ink-muted: #738297;
-      --rule: rgba(148, 163, 184, 0.16);
-      --rule-strong: rgba(226, 232, 240, 0.45);
-      --rule-soft: rgba(148, 163, 184, 0.09);
-      --accent: #56a8f5;
-      --accent-soft: rgba(86, 168, 245, 0.15);
-      --ok: #3cc884;
-      --ok-soft: rgba(60, 200, 132, 0.14);
+      --paper: #141210;
+      --surface: rgba(26, 23, 20, 0.82);
+      --surface-strong: rgba(32, 28, 24, 0.97);
+      --panel-tint: rgba(23, 20, 17, 0.78);
+      --ink: #f4efe6;
+      --ink-secondary: #b6ada0;
+      --ink-muted: #8a8175;
+      --rule: rgba(218, 203, 184, 0.16);
+      --rule-strong: rgba(236, 224, 206, 0.45);
+      --rule-soft: rgba(218, 203, 184, 0.09);
+      --accent: #e5a44c;
+      --accent-soft: rgba(229, 164, 76, 0.16);
+      --ok: #46c989;
+      --ok-soft: rgba(70, 201, 137, 0.14);
       --warn: #f0a444;
-      --warn-soft: rgba(240, 164, 68, 0.14);
-      --pill-bg: rgba(15, 23, 39, 0.80);
-      --pill-hover: rgba(24, 35, 58, 0.96);
-      --bar-track: rgba(148, 163, 184, 0.14);
-      --shadow-glass: 0 14px 40px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --warn-soft: rgba(240, 164, 68, 0.16);
+      --pill-bg: rgba(32, 28, 24, 0.86);
+      --pill-hover: rgba(46, 40, 34, 0.96);
+      --bar-track: rgba(218, 203, 184, 0.14);
+      --shadow-glass: 0 14px 38px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 245, 230, 0.05);
     }
 
     * { box-sizing: border-box; }
@@ -123,14 +123,14 @@
     }
 
     html[data-optics="coronagraph"] .pulse-beacon {
-      background: #4cc2ff;
-      box-shadow: 0 0 0 0 rgba(76, 194, 255, 0.65);
+      background: #e5a44c;
+      box-shadow: 0 0 0 0 rgba(229, 164, 76, 0.65);
     }
 
     @keyframes helioPulse {
-      0% { box-shadow: 0 0 0 0 rgba(76, 194, 255, 0.55); }
-      70% { box-shadow: 0 0 0 7px rgba(76, 194, 255, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(76, 194, 255, 0); }
+      0% { box-shadow: 0 0 0 0 rgba(217, 119, 54, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(217, 119, 54, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(217, 119, 54, 0); }
     }
 
     .brand h1 {
@@ -184,8 +184,8 @@
     .cycle-picker select:hover { background-color: var(--pill-hover); }
 
     html[data-optics="coronagraph"] .cycle-picker select option {
-      background-color: #0c1322;
-      color: #eef2f7;
+      background-color: #1c1916;
+      color: #f4efe6;
     }
 
     .cycle-picker select:focus {
@@ -279,9 +279,9 @@
     }
 
     html[data-optics="coronagraph"] .tab-btn.is-active {
-      background: rgba(30, 46, 76, 0.92);
-      border-color: rgba(86, 168, 245, 0.38);
-      color: #f8fafc;
+      background: rgba(54, 46, 38, 0.94);
+      border-color: rgba(229, 164, 76, 0.42);
+      color: #faf6ee;
     }
 
     .tab-badge {
@@ -447,9 +447,9 @@
     }
 
     html[data-optics="coronagraph"] .seg-btn.is-active {
-      background: rgba(30, 46, 76, 0.92);
-      border-color: rgba(86, 168, 245, 0.35);
-      color: #f8fafc;
+      background: rgba(54, 46, 38, 0.94);
+      border-color: rgba(229, 164, 76, 0.40);
+      color: #faf6ee;
     }
 
     .preset-group {
@@ -1049,7 +1049,7 @@
         </label>
         <button type="button" class="optics-toggle" id="opticsBtn" title="Switch display theme">
           <span class="optics-glyph"></span>
-          <span id="opticsLabel">Theme: Dark</span>
+          <span id="opticsLabel">Theme: Light</span>
         </button>
       </div>
     </header>
@@ -1106,19 +1106,29 @@
       </div>
 
       <section>
-        <div class="section-head">
-          <h2>Solar Wind Forecast</h2>
-          <span class="section-note" id="chartCaption">Last 36 hours from ACE, followed by the 72-hour forecast</span>
+        <div class="section-head" style="align-items:center;">
+          <div>
+            <h2>Solar Wind Forecast</h2>
+            <span class="section-note" id="chartCaption">Last 36 hours from ACE, followed by the 72-hour forecast</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Chart timeline view">
+            <button type="button" class="seg-btn is-active" data-cmode="cycle" id="modeCycleBtn">This Cycle (72h)</button>
+            <button type="button" class="seg-btn" data-cmode="continuous" id="modeContBtn">Past 7d + Next 3d</button>
+          </div>
         </div>
         <div class="control-bar">
           <div class="legend" id="legend" style="margin-bottom:0;"></div>
           <div class="preset-group">
+            <div class="segmented" id="leadPickerWrap" style="display:none;padding:2px;" role="group" aria-label="Past forecast lead">
+              <button type="button" class="seg-btn is-active" data-clead="lead_24h" style="padding:3px 9px;font-size:11.5px;">24h ahead</button>
+              <button type="button" class="seg-btn" data-clead="lead_48h" style="padding:3px 9px;font-size:11.5px;">48h ahead</button>
+            </div>
             <button type="button" class="mini-btn is-active" id="presetAll">All 7</button>
             <button type="button" class="mini-btn" id="presetKey">Simple (A · D · G)</button>
           </div>
         </div>
         <div class="chart-frame" id="chartFrame">
-          <svg id="chartSvg" class="chart-svg" viewBox="0 0 960 390" role="img" aria-label="72-hour solar wind speed forecast chart"></svg>
+          <svg id="chartSvg" class="chart-svg" viewBox="0 0 960 390" role="img" aria-label="Solar wind speed forecast chart"></svg>
           <div class="tooltip" id="tooltip"></div>
         </div>
       </section>
@@ -1315,10 +1325,10 @@
       const canvas = document.getElementById("heliosphereCanvas");
       const ctx = canvas.getContext("2d", { alpha: true });
 
-      const OPTICS_MODES = ["coronagraph", "vellum", "still"];
+      const OPTICS_MODES = ["light", "dark", "still"];
       let modeIdx = 0;
       try {
-        const saved = localStorage.getItem("zeya_optics_v2");
+        const saved = localStorage.getItem("zeya_theme_v3");
         const found = OPTICS_MODES.indexOf(saved);
         if (found >= 0) modeIdx = found;
       } catch (_) {}
@@ -1374,15 +1384,15 @@
 
       function applyThemeAttributes() {
         const mode = OPTICS_MODES[modeIdx];
-        const htmlMode = mode === "vellum" ? "vellum" : "coronagraph";
+        const htmlMode = mode === "dark" ? "coronagraph" : "vellum";
         document.documentElement.setAttribute("data-optics", htmlMode);
         const label = document.getElementById("opticsLabel");
         if (label) {
           label.textContent =
-            mode === "coronagraph"
-              ? "Theme: Dark"
-              : mode === "vellum"
+            mode === "light"
               ? "Theme: Light"
+              : mode === "dark"
+              ? "Theme: Dark"
               : "Theme: Still";
         }
       }
@@ -1450,7 +1460,7 @@
         const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastTime) * 0.001));
         lastTime = nowMs;
         const mode = OPTICS_MODES[modeIdx];
-        const isDark = mode !== "vellum";
+        const isDark = mode === "dark";
         const isStill = mode === "still";
 
         if (!isStill) simTime += dt;
@@ -1477,9 +1487,9 @@
 
         if (isDark) {
           const bgGrad = ctx.createRadialGradient(sunX, sunY, 8, sunX, sunY, maxDim * 0.95);
-          bgGrad.addColorStop(0, "rgba(32, 58, 98, 0.34)");
-          bgGrad.addColorStop(0.32, "rgba(18, 30, 54, 0.18)");
-          bgGrad.addColorStop(1, "rgba(6, 9, 17, 0)");
+          bgGrad.addColorStop(0, "rgba(186, 118, 48, 0.24)");
+          bgGrad.addColorStop(0.32, "rgba(110, 74, 38, 0.12)");
+          bgGrad.addColorStop(1, "rgba(20, 18, 16, 0)");
           ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, W, H);
 
@@ -1487,18 +1497,18 @@
             const st = stars[i];
             const sx = st.u * W;
             const sy = ((st.v * H + scrollShift * 0.15) % H + H) % H;
-            const tw = 0.25 + 0.35 * Math.sin(simTime * 0.9 + st.twinkle);
-            ctx.fillStyle = `rgba(216, 230, 255, ${tw.toFixed(3)})`;
+            const tw = 0.22 + 0.30 * Math.sin(simTime * 0.9 + st.twinkle);
+            ctx.fillStyle = `rgba(245, 232, 210, ${tw.toFixed(3)})`;
             ctx.beginPath();
             ctx.arc(sx, sy, st.r, 0, Math.PI * 2);
             ctx.fill();
           }
         } else {
           const vellumGrad = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, maxDim * 0.88);
-          vellumGrad.addColorStop(0, "rgba(226, 142, 68, 0.17)");
-          vellumGrad.addColorStop(0.24, "rgba(196, 118, 56, 0.075)");
-          vellumGrad.addColorStop(0.55, "rgba(29, 78, 137, 0.045)");
-          vellumGrad.addColorStop(1, "rgba(249, 247, 241, 0)");
+          vellumGrad.addColorStop(0, "rgba(226, 142, 68, 0.16)");
+          vellumGrad.addColorStop(0.24, "rgba(196, 118, 56, 0.07)");
+          vellumGrad.addColorStop(0.55, "rgba(15, 107, 99, 0.045)");
+          vellumGrad.addColorStop(1, "rgba(248, 245, 238, 0)");
           ctx.fillStyle = vellumGrad;
           ctx.fillRect(0, 0, W, H);
         }
@@ -1795,10 +1805,10 @@
       requestAnimationFrame(renderFrame);
 
       return {
-        isCoronagraph() { return OPTICS_MODES[modeIdx] !== "vellum"; },
+        isCoronagraph() { return OPTICS_MODES[modeIdx] === "dark"; },
         cycleOptics(onThemeChanged) {
           modeIdx = (modeIdx + 1) % OPTICS_MODES.length;
-          try { localStorage.setItem("zeya_optics_v2", OPTICS_MODES[modeIdx]); } catch (_) {}
+          try { localStorage.setItem("zeya_theme_v3", OPTICS_MODES[modeIdx]); } catch (_) {}
           applyThemeAttributes();
           morphPulse = 1.0;
           if (onThemeChanged) onThemeChanged();
@@ -1831,6 +1841,8 @@
         data: null,
         activeTab: "outlook",
         selectedIdx: 0,
+        chartMode: "cycle",
+        contLead: "lead_24h",
         accScope: "shared_all",
         timelineMetric: "rmse",
         showRange: true,
@@ -2072,7 +2084,7 @@
             state.visible[item.id] = !state.visible[item.id];
             syncPresetButtons();
             renderLegend();
-            renderChart(state.data.cycles[state.selectedIdx]);
+            renderOutlookChart(state.data.cycles[state.selectedIdx]);
           });
           el.appendChild(btn);
         });
@@ -2080,12 +2092,12 @@
         const rangeBtn = document.createElement("button");
         rangeBtn.type = "button";
         rangeBtn.className = "legend-item" + (state.showRange ? "" : " is-off");
-        const rangeCol = HelioLoom.isCoronagraph() ? "#56a8f5" : "#1d4e89";
+        const rangeCol = HelioLoom.isCoronagraph() ? "#e5a44c" : "#0f6b63";
         rangeBtn.innerHTML = `<span class="legend-swatch is-band" style="color:${rangeCol}"></span><span>Model Range</span>`;
         rangeBtn.addEventListener("click", () => {
           state.showRange = !state.showRange;
           renderLegend();
-          renderChart(state.data.cycles[state.selectedIdx]);
+          renderOutlookChart(state.data.cycles[state.selectedIdx]);
         });
         el.appendChild(rangeBtn);
       }
@@ -2101,15 +2113,304 @@
         Object.keys(state.visible).forEach((k) => { state.visible[k] = true; });
         syncPresetButtons();
         renderLegend();
-        if (state.data) renderChart(state.data.cycles[state.selectedIdx]);
+        if (state.data) renderOutlookChart(state.data.cycles[state.selectedIdx]);
       });
 
       document.getElementById("presetKey").addEventListener("click", () => {
         state.visible = { observed: true, zeya_a: true, zeya_b: false, zeya_c: false, zeya_d: true, zeya_e: false, zeya_f: false, zeya_g: true };
         syncPresetButtons();
         renderLegend();
-        if (state.data) renderChart(state.data.cycles[state.selectedIdx]);
+        if (state.data) renderOutlookChart(state.data.cycles[state.selectedIdx]);
       });
+
+      document.querySelectorAll("[data-cmode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.chartMode = btn.dataset.cmode;
+          document.querySelectorAll("[data-cmode]").forEach((b) => b.classList.toggle("is-active", b.dataset.cmode === state.chartMode));
+          document.getElementById("leadPickerWrap").style.display = state.chartMode === "continuous" ? "inline-flex" : "none";
+          if (state.data) renderOutlookChart(state.data.cycles[state.selectedIdx]);
+        });
+      });
+
+      document.querySelectorAll("[data-clead]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.contLead = btn.dataset.clead;
+          document.querySelectorAll("[data-clead]").forEach((b) => b.classList.toggle("is-active", b.dataset.clead === state.contLead));
+          if (state.data) renderOutlookChart(state.data.cycles[state.selectedIdx]);
+        });
+      });
+
+      function renderOutlookChart(cycle) {
+        const cap = document.getElementById("chartCaption");
+        const cont = state.data && state.data.analytics && state.data.analytics.continuous;
+        if (state.chartMode === "continuous" && cont && cont.total_hours) {
+          const leadLbl = state.contLead === "lead_48h" ? "48h-ahead" : "24h-ahead";
+          cap.textContent = `Past 7 days (${leadLbl} forecasts vs. ACE) flowing into the next 3 days · dotted lines bridge brief ACE dropouts`;
+          renderContinuousChart(cont);
+        } else {
+          cap.textContent = "Last 36 hours from ACE, followed by the 72-hour forecast · dotted lines bridge brief ACE dropouts";
+          renderChart(cycle);
+        }
+      }
+
+      function drawSvgLineSeries(svg, values, startOffsetIdx, xAt, yAt, color, strokeWidth, dash, showIsolatedDots = false, bridgeShortGaps = false) {
+        let pathD = "";
+        let bridgeD = "";
+        let penDown = false;
+        let lastValidIdx = -1;
+        let lastValidVal = null;
+        for (let i = 0; i < values.length; i++) {
+          const val = values[i];
+          if (val === null || val === undefined || Number.isNaN(val)) { penDown = false; continue; }
+          const x = xAt(startOffsetIdx + i).toFixed(2);
+          const y = yAt(val).toFixed(2);
+          if (bridgeShortGaps && !penDown && lastValidIdx >= 0) {
+            const gap = i - lastValidIdx;
+            if (gap > 1 && gap <= 4) {
+              bridgeD += `M${xAt(startOffsetIdx + lastValidIdx).toFixed(2)},${yAt(lastValidVal).toFixed(2)}L${x},${y}`;
+            }
+          }
+          const prevNull = i === 0 || values[i - 1] === null || values[i - 1] === undefined;
+          const nextNull = i === values.length - 1 || values[i + 1] === null || values[i + 1] === undefined;
+          if (showIsolatedDots && prevNull && nextNull) svg.appendChild(mkSvg("circle", { cx: x, cy: y, r: 2.5, fill: color }));
+          pathD += (penDown ? `L${x},${y}` : `M${x},${y}`);
+          penDown = true;
+          lastValidIdx = i;
+          lastValidVal = val;
+        }
+        if (bridgeD) {
+          svg.appendChild(mkSvg("path", {
+            d: bridgeD, fill: "none", stroke: color, "stroke-width": Math.max(1.2, strokeWidth * 0.62),
+            "stroke-dasharray": "2 4", "stroke-linecap": "round", opacity: "0.42"
+          }));
+        }
+        if (!pathD) return;
+        const attrs = { d: pathD, fill: "none", stroke: color, "stroke-width": strokeWidth, "stroke-linejoin": "round", "stroke-linecap": "round" };
+        if (dash) attrs["stroke-dasharray"] = dash;
+        svg.appendChild(mkSvg("path", attrs));
+      }
+
+      function renderContinuousChart(cont) {
+        const svg = document.getElementById("chartSvg");
+        const tooltip = document.getElementById("tooltip");
+        tooltip.style.display = "none";
+
+        const isDark = HelioLoom.isCoronagraph();
+        const OBS_C = obsColor();
+        const gridStroke = isDark ? "rgba(218, 203, 184, 0.13)" : "#eae5da";
+        const axisText = isDark ? "#a39a8e" : "#767f8b";
+        const axisEmph = isDark ? "#f4efe6" : "#171a1f";
+        const baseStroke = isDark ? "rgba(218, 203, 184, 0.28)" : "#cfc9bc";
+        const washFill = isDark ? "rgba(229, 164, 76, 0.065)" : "rgba(15, 107, 99, 0.045)";
+
+        const W = 960, H = 390;
+        const pad = { top: 26, right: 64, bottom: 42, left: 54 };
+        const plotW = W - pad.left - pad.right;
+        const plotH = H - pad.top - pad.bottom;
+
+        const totalHours = cont.total_hours;
+        const nowIdx = cont.now_idx;
+        const startMs = parseUtc(cont.start_utc).getTime();
+        const obsAll = cont.observed || [];
+        const modelSeries = cont[state.contLead] || cont.lead_24h || {};
+
+        // Compute hourly min/max range across active future models (nowIdx+1 .. totalHours-1)
+        const envLo = new Array(totalHours).fill(null);
+        const envHi = new Array(totalHours).fill(null);
+        for (let i = nowIdx + 1; i < totalHours; i++) {
+          const vals = [];
+          state.data.variants.forEach((vMeta) => {
+            const arr = modelSeries[vMeta.id];
+            if (arr && arr[i] !== null && arr[i] !== undefined) vals.push(arr[i]);
+          });
+          if (vals.length >= 2) {
+            envLo[i] = Math.min(...vals);
+            envHi[i] = Math.max(...vals);
+          }
+        }
+
+        const allVals = [];
+        if (state.visible.observed) obsAll.forEach((v) => { if (v !== null && v !== undefined) allVals.push(v); });
+        if (state.showRange) {
+          envLo.forEach((v) => { if (v !== null) allVals.push(v); });
+          envHi.forEach((v) => { if (v !== null) allVals.push(v); });
+        }
+        state.data.variants.forEach((vMeta) => {
+          if (!state.visible[vMeta.id]) return;
+          const arr = modelSeries[vMeta.id];
+          if (arr) arr.forEach((v) => { if (v !== null && v !== undefined) allVals.push(v); });
+        });
+
+        const rawMin = allVals.length ? Math.min(...allVals) : 300;
+        const rawMax = allVals.length ? Math.max(...allVals) : 700;
+        const yMin = Math.max(200, Math.floor((rawMin - 35) / 50) * 50);
+        const yMax = Math.max(yMin + 150, Math.ceil((rawMax + 40) / 50) * 50);
+
+        const xAt = (idx) => pad.left + (idx / (totalHours - 1)) * plotW;
+        const yAt = (val) => pad.top + (1 - (val - yMin) / (yMax - yMin)) * plotH;
+
+        svg.innerHTML = "";
+        const xNow = xAt(nowIdx);
+        svg.appendChild(mkSvg("rect", {
+          x: xNow, y: pad.top, width: pad.left + plotW - xNow, height: plotH, fill: washFill
+        }));
+
+        const stepY = (yMax - yMin) <= 250 ? 50 : 100;
+        const regimeLabels = { 400: "Quiet", 500: "Moderate", 600: "Fast" };
+        for (let v = Math.ceil(yMin / stepY) * stepY; v <= yMax; v += stepY) {
+          const y = yAt(v);
+          svg.appendChild(mkSvg("line", { x1: pad.left, x2: pad.left + plotW, y1: y, y2: y, stroke: gridStroke, "stroke-width": 1 }));
+          svg.appendChild(mkSvg("text", {
+            x: pad.left - 10, y: y + 4, "text-anchor": "end", fill: axisText, "font-size": 11.5, "font-family": "JetBrains Mono, monospace"
+          }, String(v)));
+          if (regimeLabels[v]) {
+            svg.appendChild(mkSvg("text", {
+              x: pad.left + plotW + 8, y: y + 3.5, "text-anchor": "start", fill: axisText, "font-size": 10.5, "font-family": "Inter, sans-serif"
+            }, regimeLabels[v]));
+          }
+        }
+
+        svg.appendChild(mkSvg("text", {
+          x: pad.left - 10, y: pad.top - 10, "text-anchor": "end", fill: axisText, "font-size": 11, "font-family": "Inter, sans-serif"
+        }, "km/s"));
+
+        // Daily midnight ticks across the 10-day window
+        for (let idx = 0; idx < totalHours; idx++) {
+          const d = new Date(startMs + idx * 3600000);
+          if (d.getUTCHours() !== 0) continue;
+          const x = xAt(idx);
+          svg.appendChild(mkSvg("line", { x1: x, x2: x, y1: pad.top + plotH, y2: pad.top + plotH + 5, stroke: baseStroke, "stroke-width": 1 }));
+          svg.appendChild(mkSvg("text", {
+            x, y: pad.top + plotH + 20, "text-anchor": "middle",
+            fill: idx === nowIdx ? axisEmph : axisText, "font-weight": idx === nowIdx ? "600" : "400",
+            "font-size": 11, "font-family": "JetBrains Mono, monospace"
+          }, `${MONTHS[d.getUTCMonth()]} ${d.getUTCDate()}`));
+        }
+
+        svg.appendChild(mkSvg("line", { x1: pad.left, x2: pad.left + plotW, y1: pad.top + plotH, y2: pad.top + plotH, stroke: baseStroke, "stroke-width": 1 }));
+        svg.appendChild(mkSvg("line", {
+          x1: xNow, x2: xNow, y1: pad.top, y2: pad.top + plotH,
+          stroke: isDark ? "rgba(229, 164, 76, 0.55)" : "rgba(15, 107, 99, 0.48)", "stroke-width": 1.1, "stroke-dasharray": "3 3"
+        }));
+        svg.appendChild(mkSvg("text", {
+          x: xNow + 6, y: pad.top + 12, fill: axisEmph, "font-size": 11, "font-family": "Inter, sans-serif", "font-weight": "500"
+        }, "Next 3 Days →"));
+        svg.appendChild(mkSvg("text", {
+          x: xNow - 6, y: pad.top + 12, "text-anchor": "end", fill: axisText, "font-size": 10.5, "font-family": "Inter, sans-serif"
+        }, `← Past 7 Days (${state.contLead === "lead_48h" ? "48h" : "24h"} ahead)`));
+
+        // Shaded Model Range across the live 72h forecast zone
+        if (state.showRange) {
+          const upperPts = [];
+          const lowerPts = [];
+          for (let i = nowIdx + 1; i < totalHours; i++) {
+            if (envLo[i] === null || envHi[i] === null) continue;
+            const px = xAt(i).toFixed(2);
+            upperPts.push(`${px},${yAt(envHi[i]).toFixed(2)}`);
+            lowerPts.push(`${px},${yAt(envLo[i]).toFixed(2)}`);
+          }
+          if (upperPts.length >= 2) {
+            svg.appendChild(mkSvg("path", {
+              d: `M${upperPts.join("L")}L${lowerPts.reverse().join("L")}Z`,
+              fill: isDark ? "rgba(229, 164, 76, 0.14)" : "rgba(15, 107, 99, 0.10)",
+              stroke: isDark ? "rgba(229, 164, 76, 0.30)" : "rgba(15, 107, 99, 0.24)",
+              "stroke-width": 0.9,
+            }));
+          }
+        }
+
+        state.data.variants.forEach((vMeta) => {
+          if (!state.visible[vMeta.id]) return;
+          const arr = modelSeries[vMeta.id];
+          if (!arr) return;
+          const sw = (vMeta.id === "zeya_g" || vMeta.id === "zeya_d") ? 2.3 : (vMeta.id === "zeya_a" ? 1.5 : 1.8);
+          drawSvgLineSeries(svg, arr, 0, xAt, yAt, variantStrokeColor(vMeta), sw, vMeta.dash, false, false);
+        });
+        if (state.visible.observed) drawSvgLineSeries(svg, obsAll, 0, xAt, yAt, OBS_C, 2.2, "", true, true);
+
+        const hoverG = mkSvg("g", { style: "display:none" });
+        const hoverLine = mkSvg("line", { x1: 0, x2: 0, y1: pad.top, y2: pad.top + plotH, stroke: axisEmph, "stroke-width": 1, opacity: "0.32" });
+        hoverG.appendChild(hoverLine);
+        const hoverDots = {};
+        ["observed", ...state.data.variants.map((v) => v.id)].forEach((id) => {
+          const color = id === "observed" ? OBS_C : variantStrokeColor(getVariant(id));
+          const dot = mkSvg("circle", { r: 3.6, fill: isDark ? "#1a1714" : "#ffffff", stroke: color, "stroke-width": 2, style: "display:none" });
+          hoverG.appendChild(dot);
+          hoverDots[id] = dot;
+        });
+        svg.appendChild(hoverG);
+
+        const overlay = mkSvg("rect", { x: pad.left, y: pad.top, width: plotW, height: plotH, fill: "transparent", style: "cursor:crosshair" });
+
+        function handleMove(clientX) {
+          const rect = svg.getBoundingClientRect();
+          const relX = ((clientX - rect.left) / rect.width) * W;
+          const frac = Math.max(0, Math.min(1, (relX - pad.left) / plotW));
+          const idx = Math.round(frac * (totalHours - 1));
+          const x = xAt(idx);
+          const ts = new Date(startMs + idx * 3600000);
+          const offsetH = idx - nowIdx;
+
+          hoverG.style.display = "block";
+          hoverLine.setAttribute("x1", x);
+          hoverLine.setAttribute("x2", x);
+
+          const rows = [];
+          const obsVal = state.visible.observed ? obsAll[idx] : null;
+          if (obsVal !== null && obsVal !== undefined) {
+            hoverDots.observed.setAttribute("cx", x);
+            hoverDots.observed.setAttribute("cy", yAt(obsVal));
+            hoverDots.observed.style.display = "block";
+            rows.push({ name: "Measured", color: OBS_C, val: obsVal });
+          } else {
+            hoverDots.observed.style.display = "none";
+          }
+
+          state.data.variants.forEach((vMeta) => {
+            const arr = modelSeries[vMeta.id];
+            const val = (state.visible[vMeta.id] && arr) ? arr[idx] : null;
+            if (val !== null && val !== undefined) {
+              hoverDots[vMeta.id].setAttribute("cx", x);
+              hoverDots[vMeta.id].setAttribute("cy", yAt(val));
+              hoverDots[vMeta.id].style.display = "block";
+              rows.push({ name: vMeta.name, color: variantStrokeColor(vMeta), val });
+            } else {
+              hoverDots[vMeta.id].style.display = "none";
+            }
+          });
+
+          if (!rows.length) { tooltip.style.display = "none"; return; }
+          const tag = offsetH > 0 ? `+${offsetH}h ahead` : (state.contLead === "lead_48h" ? "48h-ahead forecast" : "24h-ahead forecast");
+          const actualAtHour = obsAll[idx];
+          let spreadLine = "";
+          if (state.showRange && envLo[idx] !== null && envHi[idx] !== null) {
+            spreadLine = `<div class="tooltip-spread">Model range: ${fmtNum(envLo[idx], 0)}–${fmtNum(envHi[idx], 0)} km/s</div>`;
+          }
+          tooltip.innerHTML =
+            `<div class="tooltip-time">${fmtShortUtc(ts)} · ${tag}</div>` +
+            rows.map((r) => {
+              let errTag = "";
+              if (r.name !== "Measured" && actualAtHour !== null && actualAtHour !== undefined) {
+                errTag = ` <span style="color:var(--ink-muted);font-weight:400">(${fmtSigned(r.val - actualAtHour, 1)})</span>`;
+              }
+              return `<div class="tooltip-row"><span class="tooltip-name"><span class="tooltip-dot" style="background:${r.color}"></span>${r.name}</span><span class="tooltip-val">${fmtNum(r.val, 1)} km/s${errTag}</span></div>`;
+            }).join("") +
+            spreadLine;
+          tooltip.style.display = "block";
+
+          const frameRect = document.getElementById("chartFrame").getBoundingClientRect();
+          const pxX = ((x / W) * rect.width) + (rect.left - frameRect.left);
+          const tipW = tooltip.offsetWidth || 210;
+          const placeLeft = pxX + tipW + 24 > frameRect.width;
+          tooltip.style.left = `${Math.max(8, placeLeft ? pxX - tipW - 14 : pxX + 14)}px`;
+          tooltip.style.top = "18px";
+        }
+
+        overlay.addEventListener("mousemove", (e) => handleMove(e.clientX));
+        overlay.addEventListener("touchmove", (e) => { if (e.touches && e.touches[0]) handleMove(e.touches[0].clientX); }, { passive: true });
+        overlay.addEventListener("mouseleave", () => { hoverG.style.display = "none"; tooltip.style.display = "none"; });
+        svg.appendChild(overlay);
+      }
 
       function renderChart(cycle) {
         const svg = document.getElementById("chartSvg");
@@ -2118,11 +2419,11 @@
 
         const isDark = HelioLoom.isCoronagraph();
         const OBS_C = obsColor();
-        const gridStroke = isDark ? "rgba(148, 163, 184, 0.14)" : "#eceae3";
-        const axisText = isDark ? "#8b9ab0" : "#7c848f";
-        const axisEmph = isDark ? "#f1f5f9" : "#191c20";
-        const baseStroke = isDark ? "rgba(148, 163, 184, 0.28)" : "#d3cfc6";
-        const washFill = isDark ? "rgba(30, 46, 74, 0.26)" : "#faf9f5";
+        const gridStroke = isDark ? "rgba(218, 203, 184, 0.13)" : "#eae5da";
+        const axisText = isDark ? "#a39a8e" : "#767f8b";
+        const axisEmph = isDark ? "#f4efe6" : "#171a1f";
+        const baseStroke = isDark ? "rgba(218, 203, 184, 0.28)" : "#cfc9bc";
+        const washFill = isDark ? "rgba(229, 164, 76, 0.065)" : "rgba(15, 107, 99, 0.045)";
 
         const W = 960, H = 390;
         const pad = { top: 26, right: 64, bottom: 42, left: 54 };
@@ -2222,31 +2523,11 @@
             const bandD = `M${upperPts.join("L")}L${lowerPts.reverse().join("L")}Z`;
             svg.appendChild(mkSvg("path", {
               d: bandD,
-              fill: isDark ? "rgba(86, 168, 245, 0.14)" : "rgba(29, 78, 137, 0.09)",
-              stroke: isDark ? "rgba(86, 168, 245, 0.28)" : "rgba(29, 78, 137, 0.22)",
+              fill: isDark ? "rgba(229, 164, 76, 0.14)" : "rgba(15, 107, 99, 0.10)",
+              stroke: isDark ? "rgba(229, 164, 76, 0.30)" : "rgba(15, 107, 99, 0.24)",
               "stroke-width": 0.9,
             }));
           }
-        }
-
-        function drawSeries(values, startOffsetIdx, color, strokeWidth, dash, showIsolatedDots = false) {
-          let pathD = "";
-          let penDown = false;
-          for (let i = 0; i < values.length; i++) {
-            const val = values[i];
-            if (val === null || val === undefined || Number.isNaN(val)) { penDown = false; continue; }
-            const x = xAt(startOffsetIdx + i).toFixed(2);
-            const y = yAt(val).toFixed(2);
-            const prevNull = i === 0 || values[i - 1] === null || values[i - 1] === undefined;
-            const nextNull = i === values.length - 1 || values[i + 1] === null || values[i + 1] === undefined;
-            if (showIsolatedDots && prevNull && nextNull) svg.appendChild(mkSvg("circle", { cx: x, cy: y, r: 2.6, fill: color }));
-            pathD += (penDown ? `L${x},${y}` : `M${x},${y}`);
-            penDown = true;
-          }
-          if (!pathD) return;
-          const attrs = { d: pathD, fill: "none", stroke: color, "stroke-width": strokeWidth, "stroke-linejoin": "round", "stroke-linecap": "round" };
-          if (dash) attrs["stroke-dasharray"] = dash;
-          svg.appendChild(mkSvg("path", attrs));
         }
 
         state.data.variants.forEach((vMeta) => {
@@ -2254,9 +2535,9 @@
           const arr = cycle.forecasts[vMeta.id];
           if (!arr) return;
           const sw = (vMeta.id === "zeya_g" || vMeta.id === "zeya_d") ? 2.5 : (vMeta.id === "zeya_a" ? 1.7 : 2.0);
-          drawSeries(arr, 37, variantStrokeColor(vMeta), sw, vMeta.dash, false);
+          drawSvgLineSeries(svg, arr, 37, xAt, yAt, variantStrokeColor(vMeta), sw, vMeta.dash, false, false);
         });
-        if (state.visible.observed) drawSeries(obsAll, 0, OBS_C, 2.3, "", true);
+        if (state.visible.observed) drawSvgLineSeries(svg, obsAll, 0, xAt, yAt, OBS_C, 2.3, "", true, true);
 
         const hoverG = mkSvg("g", { style: "display:none" });
         const hoverLine = mkSvg("line", { x1: 0, x2: 0, y1: pad.top, y2: pad.top + plotH, stroke: axisEmph, "stroke-width": 1, opacity: "0.32" });
@@ -2264,7 +2545,7 @@
         const hoverDots = {};
         ["observed", ...state.data.variants.map((v) => v.id)].forEach((id) => {
           const color = id === "observed" ? OBS_C : variantStrokeColor(getVariant(id));
-          const dot = mkSvg("circle", { r: 3.8, fill: isDark ? "#0b111d" : "#ffffff", stroke: color, "stroke-width": 2, style: "display:none" });
+          const dot = mkSvg("circle", { r: 3.8, fill: isDark ? "#1a1714" : "#ffffff", stroke: color, "stroke-width": 2, style: "display:none" });
           hoverG.appendChild(dot);
           hoverDots[id] = dot;
         });
@@ -2581,8 +2862,8 @@
 
         // Subtle Day 1 / Day 2 / Day 3 background bands
         const bandFills = isDark
-          ? ["rgba(30, 46, 74, 0.16)", "rgba(30, 46, 74, 0.30)", "rgba(30, 46, 74, 0.16)"]
-          : ["rgba(29, 78, 137, 0.025)", "rgba(29, 78, 137, 0.055)", "rgba(29, 78, 137, 0.025)"];
+          ? ["rgba(229, 164, 76, 0.04)", "rgba(229, 164, 76, 0.085)", "rgba(229, 164, 76, 0.04)"]
+          : ["rgba(15, 107, 99, 0.025)", "rgba(15, 107, 99, 0.055)", "rgba(15, 107, 99, 0.025)"];
         const dayTitles = ["Day 1 (1–24h)", "Day 2 (25–48h)", "Day 3 (49–72h)"];
         for (let d = 0; d < 3; d++) {
           const bx = pad.left + (d / 3) * plotW;
@@ -2701,7 +2982,7 @@
         const axisText = isDark ? "#8b9ab0" : "#7c848f";
         const axisEmph = isDark ? "#f1f5f9" : "#191c20";
         const baseStroke = isDark ? "rgba(148, 163, 184, 0.28)" : "#d3cfc6";
-        const barFill = isDark ? "rgba(86, 168, 245, 0.11)" : "rgba(29, 78, 137, 0.07)";
+        const barFill = isDark ? "rgba(229, 164, 76, 0.12)" : "rgba(15, 107, 99, 0.08)";
 
         const W = 960, H = 355;
         const pad = { top: 28, right: 56, bottom: 48, left: 56 };
@@ -2837,13 +3118,13 @@
         const svg = document.getElementById("pipelineSvg");
         if (!svg) return;
         const isDark = HelioLoom.isCoronagraph();
-        const ink = isDark ? "#eef2f7" : "#171a1f";
-        const muted = isDark ? "#9aa7b8" : "#5a6470";
-        const lineC = isDark ? "rgba(148, 163, 184, 0.35)" : "rgba(25, 28, 32, 0.22)";
-        const boxFill = isDark ? "rgba(17, 27, 46, 0.85)" : "rgba(255, 255, 255, 0.90)";
+        const ink = isDark ? "#f4efe6" : "#171a1f";
+        const muted = isDark ? "#b6ada0" : "#5a6470";
+        const lineC = isDark ? "rgba(218, 203, 184, 0.30)" : "rgba(42, 36, 28, 0.22)";
+        const boxFill = isDark ? "rgba(32, 28, 24, 0.88)" : "rgba(255, 255, 255, 0.92)";
         const sunStroke = isDark ? "#f59e0b" : "#c25e28";
-        const streamC = isDark ? "#56a8f5" : "#1d4e89";
-        const earthC = isDark ? "#34d399" : "#1f6f45";
+        const streamC = isDark ? "#e5a44c" : "#0f6b63";
+        const earthC = isDark ? "#46c989" : "#1f6f45";
 
         svg.innerHTML = "";
 
@@ -3022,6 +3303,9 @@
           `;
           tr.addEventListener("click", () => {
             state.selectedIdx = idx;
+            state.chartMode = "cycle";
+            document.querySelectorAll("[data-cmode]").forEach((b) => b.classList.toggle("is-active", b.dataset.cmode === "cycle"));
+            document.getElementById("leadPickerWrap").style.display = "none";
             document.getElementById("cycleSelect").value = String(idx);
             setActiveTab("outlook");
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -3036,7 +3320,7 @@
         if (state.activeTab === "outlook") {
           renderSummary(cycle);
           renderLegend();
-          renderChart(cycle);
+          renderOutlookChart(cycle);
           renderForecastTable(cycle);
         } else if (state.activeTab === "accuracy") {
           renderAccuracyTab();
@@ -3069,6 +3353,11 @@
           });
           sel.addEventListener("change", (e) => {
             state.selectedIdx = Number(e.target.value);
+            if (state.chartMode !== "cycle") {
+              state.chartMode = "cycle";
+              document.querySelectorAll("[data-cmode]").forEach((b) => b.classList.toggle("is-active", b.dataset.cmode === "cycle"));
+              document.getElementById("leadPickerWrap").style.display = "none";
+            }
             if (state.activeTab !== "outlook") setActiveTab("outlook");
             else renderActiveTab();
           });
