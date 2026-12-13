@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-optics="vellum">
+<html lang="en" data-optics="coronagraph">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -1049,7 +1049,7 @@
         </label>
         <button type="button" class="optics-toggle" id="opticsBtn" title="Switch display theme">
           <span class="optics-glyph"></span>
-          <span id="opticsLabel">Theme: Light</span>
+          <span id="opticsLabel">Theme: Dark</span>
         </button>
       </div>
     </header>
@@ -1325,10 +1325,10 @@
       const canvas = document.getElementById("heliosphereCanvas");
       const ctx = canvas.getContext("2d", { alpha: true });
 
-      const OPTICS_MODES = ["light", "dark", "still"];
+      const OPTICS_MODES = ["dark", "light", "still"];
       let modeIdx = 0;
       try {
-        const saved = localStorage.getItem("zeya_theme_v3");
+        const saved = localStorage.getItem("zeya_theme_v4");
         const found = OPTICS_MODES.indexOf(saved);
         if (found >= 0) modeIdx = found;
       } catch (_) {}
@@ -1384,15 +1384,15 @@
 
       function applyThemeAttributes() {
         const mode = OPTICS_MODES[modeIdx];
-        const htmlMode = mode === "dark" ? "coronagraph" : "vellum";
+        const htmlMode = mode === "light" ? "vellum" : "coronagraph";
         document.documentElement.setAttribute("data-optics", htmlMode);
         const label = document.getElementById("opticsLabel");
         if (label) {
           label.textContent =
-            mode === "light"
-              ? "Theme: Light"
-              : mode === "dark"
+            mode === "dark"
               ? "Theme: Dark"
+              : mode === "light"
+              ? "Theme: Light"
               : "Theme: Still";
         }
       }
@@ -1460,7 +1460,7 @@
         const dt = Math.min(0.05, Math.max(0.001, (nowMs - lastTime) * 0.001));
         lastTime = nowMs;
         const mode = OPTICS_MODES[modeIdx];
-        const isDark = mode === "dark";
+        const isDark = mode !== "light";
         const isStill = mode === "still";
 
         if (!isStill) simTime += dt;
@@ -1805,10 +1805,10 @@
       requestAnimationFrame(renderFrame);
 
       return {
-        isCoronagraph() { return OPTICS_MODES[modeIdx] === "dark"; },
+        isCoronagraph() { return OPTICS_MODES[modeIdx] !== "light"; },
         cycleOptics(onThemeChanged) {
           modeIdx = (modeIdx + 1) % OPTICS_MODES.length;
-          try { localStorage.setItem("zeya_theme_v3", OPTICS_MODES[modeIdx]); } catch (_) {}
+          try { localStorage.setItem("zeya_theme_v4", OPTICS_MODES[modeIdx]); } catch (_) {}
           applyThemeAttributes();
           morphPulse = 1.0;
           if (onThemeChanged) onThemeChanged();
